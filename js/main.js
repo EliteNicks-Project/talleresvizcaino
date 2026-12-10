@@ -1,17 +1,17 @@
-/* ===== Talleres Vizcaino · Mérida · Lógica y Buscador IA de Recambios ===== */
+/* ===== Talleres Vizcaino · Mérida · Animaciones Scroll, IA Piezas y Formularios ===== */
 (function () {
   'use strict';
 
   var body = document.body;
-  var PREF_KEY = 'tv_vizcaino_prefs';
+  var PREF_KEY = 'tv_vizcaino_font';
   var WA_PHONE = '34618348930';
 
-  function waLink(message) {
-    return 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(message);
+  function buildWa(msg) {
+    return 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg);
   }
 
   /* --- Tamaño de letra --- */
-  function loadPrefs() {
+  function loadFontPref() {
     try {
       return JSON.parse(localStorage.getItem(PREF_KEY)) || {};
     } catch (e) {
@@ -19,19 +19,19 @@
     }
   }
 
-  function savePrefs(obj) {
+  function saveFontPref(p) {
     try {
-      localStorage.setItem(PREF_KEY, JSON.stringify(obj));
+      localStorage.setItem(PREF_KEY, JSON.stringify(p));
     } catch (e) {}
   }
 
-  var prefs = loadPrefs();
+  var fontPref = loadFontPref();
   function applyFont() {
-    body.classList.toggle('font-large', !!prefs.large);
+    body.classList.toggle('font-large', !!fontPref.large);
     var btn = document.getElementById('btn-font');
     if (btn) {
-      btn.setAttribute('aria-pressed', String(!!prefs.large));
-      btn.textContent = prefs.large ? 'Letra A+' : 'Letra A';
+      btn.setAttribute('aria-pressed', String(!!fontPref.large));
+      btn.textContent = fontPref.large ? 'Letra A+' : 'Letra A';
     }
   }
   applyFont();
@@ -39,459 +39,384 @@
   var fontBtn = document.getElementById('btn-font');
   if (fontBtn) {
     fontBtn.addEventListener('click', function () {
-      prefs.large = !prefs.large;
-      savePrefs(prefs);
+      fontPref.large = !fontPref.large;
+      saveFontPref(fontPref);
       applyFont();
     });
   }
 
   /* --- Menú móvil --- */
-  var menuBtn = document.getElementById('menu-btn');
+  var menuBtn = document.getElementById('menu-toggle');
   var navEl = document.getElementById('main-nav');
   if (menuBtn && navEl) {
     menuBtn.addEventListener('click', function () {
-      var open = navEl.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '✕ Cerrar' : '☰ Menú';
+      var isOpen = navEl.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+      menuBtn.textContent = isOpen ? '✕ Cerrar' : '☰ Menú';
     });
+  }
+
+  /* --- Animaciones suaves al hacer scroll --- */
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  if (revealEls.length) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(function (el) {
+        io.observe(el);
+      });
+    } else {
+      revealEls.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    }
   }
 
   /* --- Copiar teléfono --- */
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var val = btn.getAttribute('data-copy');
-      var out = document.getElementById('copied');
+      var msgEl = document.getElementById('copy-status');
       function ok() {
-        if (out) {
-          out.textContent = '✓ Teléfono copiado: ' + val;
-          setTimeout(function () { out.textContent = ''; }, 4000);
+        if (msgEl) {
+          msgEl.textContent = '✓ Copiado: ' + val;
+          setTimeout(function () { msgEl.textContent = ''; }, 4000);
         }
       }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(val).then(ok, function () {
-          window.prompt('Copia el teléfono:', val);
+          window.prompt('Copia el número:', val);
         });
       } else {
-        window.prompt('Copia el teléfono:', val);
+        window.prompt('Copia el número:', val);
       }
     });
   });
 
   /* --- Filtro de servicios --- */
-  var filterBtns = document.querySelectorAll('.filters button');
+  var filterBtns = document.querySelectorAll('.filter-pills button');
   if (filterBtns.length) {
-    filterBtns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var cat = b.getAttribute('data-filter');
-        var visible = 0;
-        filterBtns.forEach(function (x) {
-          x.setAttribute('aria-pressed', String(x === b));
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-filter');
+        var shown = 0;
+        filterBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
         });
-        document.querySelectorAll('[data-cat]').forEach(function (item) {
-          var show = cat === 'todos' || item.getAttribute('data-cat') === cat;
-          item.hidden = !show;
-          if (show) visible++;
+        document.querySelectorAll('[data-cat]').forEach(function (card) {
+          var visible = cat === 'todos' || card.getAttribute('data-cat') === cat;
+          card.hidden = !visible;
+          if (visible) shown++;
         });
-        var st = document.getElementById('filter-status');
+        var st = document.getElementById('filter-count');
         if (st) {
-          st.textContent = 'Mostrando ' + visible + (visible === 1 ? ' servicio.' : ' servicios.');
+          st.textContent = 'Mostrando ' + shown + (shown === 1 ? ' servicio.' : ' servicios.');
         }
       });
     });
   }
 
   /* --- Horario en tiempo real --- */
-  var dayRows = document.querySelectorAll('[data-day]');
-  if (dayRows.length) {
+  var rows = document.querySelectorAll('[data-day]');
+  if (rows.length) {
     var now = new Date();
-    var day = now.getDay();
+    var d = now.getDay();
     var mins = now.getHours() * 60 + now.getMinutes();
 
-    var rowToday = document.querySelector('[data-day~="' + day + '"]');
-    if (rowToday) rowToday.classList.add('today');
+    var todayTr = document.querySelector('[data-day~="' + d + '"]');
+    if (todayTr) todayTr.classList.add('today');
 
-    var intervals = (day >= 1 && day <= 4)
+    var spans = (d >= 1 && d <= 4)
       ? [[540, 840], [960, 1140]]
-      : (day === 5 ? [[420, 900]] : []);
+      : (d === 5 ? [[420, 900]] : []);
 
-    var openNow = intervals.some(function (pair) {
+    var open = spans.some(function (pair) {
       return mins >= pair[0] && mins < pair[1];
     });
 
-    document.querySelectorAll('.status-pill').forEach(function (pill) {
-      pill.textContent = openNow ? '● Abierto ahora mismo' : '● Cerrado en este momento';
-      pill.classList.remove('open', 'shut');
-      pill.classList.add(openNow ? 'open' : 'shut');
+    document.querySelectorAll('.live-badge').forEach(function (el) {
+      el.textContent = open ? '● Abierto ahora' : '● Cerrado ahora';
+      el.classList.remove('open', 'shut');
+      el.classList.add(open ? 'open' : 'shut');
     });
   }
 
   /* --- Buscador IA de piezas baratas y recambios --- */
   var aiForm = document.getElementById('ai-parts-form');
   if (aiForm) {
-    var PART_DB = [
+    var DB = [
       {
-        id: 'frenos',
-        keywords: ['freno', 'frenos', 'pastilla', 'pastillas', 'disco', 'discos', 'pinza', 'chirria', 'frenar'],
-        name: 'Pastillas / discos de freno',
+        keys: ['freno', 'frenos', 'pastilla', 'pastillas', 'disco', 'discos', 'pinza', 'chirria', 'frenar'],
+        label: 'Pastillas / discos de freno',
         cheap: [32, 75],
-        mid: [70, 145],
-        oem: [130, 240],
+        mid: [72, 145],
+        oem: [135, 240],
         labor: '45 € – 90 € aprox.',
         tips: [
-          'Para ahorrar sin perder seguridad, busca marcas alternativas homologadas (Bosch, Brembo, TRW, ATE, Ferodo).',
-          'Si solo están gastadas las pastillas y el disco está sano y con grosor suficiente, no hace falta cambiar ambos.',
-          'Indica si es eje delantero o trasero y si lleva sensor de desgaste.'
+          'Para bajar precio sin perder seguridad, mira marcas alternativas homologadas (Bosch, Brembo, TRW, ATE, Ferodo).',
+          'Si los discos tienen buen grosor y no están alabeados, cambiar solo pastillas ahorra bastante.'
         ]
       },
       {
-        id: 'aceite',
-        keywords: ['aceite', 'filtro', 'filtros', 'revision', 'mantenimiento', '5w30', '5w-30', '0w20', '0w-20'],
-        name: 'Aceite de motor y kit de filtros',
+        keys: ['aceite', 'filtro', 'filtros', 'revision', 'mantenimiento', '5w30', '5w-30', '0w20', '0w-20'],
+        label: 'Aceite de motor y kit de filtros',
         cheap: [45, 75],
         mid: [75, 120],
         oem: [115, 185],
         labor: '35 € – 65 € aprox.',
         tips: [
-          'Comprar el kit completo (aceite + filtro de aceite + aire + habitáculo) suele salir más barato que sueltos.',
-          'Verifica siempre la viscosidad y normativa exacta del motor (ACEA / norma fabricante) para cuidar FAP o catalizador.'
+          'Pedir pack de aceite + filtros juntos suele ser más económico que comprar cada recambio suelto.',
+          'Respeta siempre la viscosidad y norma exigida por el fabricante del motor.'
         ]
       },
       {
-        id: 'bateria',
-        keywords: ['bateria', 'batería', 'arranca', 'arrancar', 'start stop', 'start-stop', 'agm', 'efb'],
-        name: 'Batería de arranque (estándar / AGM / EFB)',
+        keys: ['bateria', 'batería', 'arranca', 'arrancar', 'start stop', 'start-stop', 'agm', 'efb'],
+        label: 'Batería de arranque (estándar / EFB / AGM)',
         cheap: [65, 105],
         mid: [105, 165],
         oem: [160, 250],
-        labor: '20 € – 45 € (incluye comprobación y registro si aplica)',
+        labor: '20 € – 45 € (comprobación y registro si aplica)',
         tips: [
-          'Si el coche tiene Start-Stop, no montes una batería convencional barata: se descarga o deteriora rápido.',
-          'En modelos con BMS/centralita conviene codificar o registrar la batería nueva para evitar fallos eléctricos.'
+          'En vehículos con Start-Stop, montar una batería EFB o AGM adecuada evita fallos de carga y descargas prematuras.',
+          'Si el coche tiene sensor BMS, conviene registrar la batería nueva en centralita.'
         ]
       },
       {
-        id: 'embrague',
-        keywords: ['embrague', 'bimasa', 'volante motor', 'patina', 'marchas', 'cojinete'],
-        name: 'Kit de embrague (y bimasa si procede)',
+        keys: ['embrague', 'bimasa', 'volante motor', 'patina', 'marchas', 'cojinete'],
+        label: 'Kit de embrague (y bimasa si procede)',
         cheap: [145, 290],
         mid: [260, 480],
         oem: [450, 850],
-        labor: '180 € – 380 € según modelo y acceso',
+        labor: '180 € – 380 € según modelo',
         tips: [
-          'Un kit de marca fabricante (LuK, Valeo, Sachs) o reconstruido de calidad suele ofrecer la mejor relación ahorro/durabilidad.',
-          'Pregunta si tu motor lleva volante bimasa antes de pedir recambio: cambia mucho el presupuesto.'
+          'Kits de marcas como LuK, Valeo o Sachs (o reconstruidos garantizados) suelen ofrecer el mejor ahorro real.',
+          'Confirma si tu motor lleva volante bimasa antes de cerrar presupuesto.'
         ]
       },
       {
-        id: 'distribucion',
-        keywords: ['distribucion', 'distribución', 'correa', 'cadena', 'bomba de agua', 'tensor'],
-        name: 'Kit de distribución + bomba de agua',
+        keys: ['distribucion', 'distribución', 'correa', 'cadena', 'bomba de agua', 'tensor'],
+        label: 'Kit de distribución + bomba de agua',
         cheap: [110, 210],
         mid: [190, 340],
         oem: [320, 560],
-        labor: '160 € – 340 € según espacio en vano motor',
+        labor: '160 € – 340 € según acceso',
         tips: [
-          'Es una pieza crítica: prioriza kits completos con bomba de agua y tensores de marcas reconocidas (Gates, INA, Contitech).',
-          'Con el código de motor o bastidor (VIN) confirmamos exactamente qué kit corresponde.'
+          'En distribución no conviene escatimar en marcas críticas: revisa kits completos con bomba y tensores.',
+          'Con el código de motor o bastidor (VIN) confirmamos la referencia exacta.'
         ]
       },
       {
-        id: 'alternador',
-        keywords: ['alternador', 'arranque', 'motor de arranque', 'carga', 'polea libre'],
-        name: 'Alternador / motor de arranque',
+        keys: ['alternador', 'arranque', 'motor de arranque', 'carga', 'polea libre'],
+        label: 'Alternador / motor de arranque',
         cheap: [75, 150],
         mid: [145, 250],
         oem: [240, 430],
         labor: '60 € – 140 € aprox.',
         tips: [
-          'Las piezas reconstruidas certificadas y los desguaces revisados con garantía son la vía más barata en alternadores y arranques.',
-          'Comprueba siempre batería y masas antes de sustituir la pieza.'
+          'Los alternadores y arranques reconstruidos o de desguace revisado con garantía son la opción más económica.',
+          'Comprueba siempre batería y masas antes de cambiar pieza.'
         ]
       },
       {
-        id: 'suspension',
-        keywords: ['amortiguador', 'amortiguadores', 'suspension', 'suspensión', 'copela', 'brazo', 'rotula', 'rótula', 'silentblock', 'bieleta'],
-        name: 'Amortiguadores, brazos o elementos de suspensión',
+        keys: ['amortiguador', 'amortiguadores', 'suspension', 'suspensión', 'copela', 'brazo', 'rotula', 'rótula', 'silentblock', 'bieleta'],
+        label: 'Suspensión, amortiguadores o brazos',
         cheap: [45, 110],
         mid: [105, 210],
         oem: [195, 360],
         labor: '60 € – 150 € + alineado si procede',
         tips: [
-          'Para ruidos secos en baches o badenes, revisa bieletas, copelas y silentblocks antes de cambiar piezas mayores.',
-          'Los amortiguadores y muelles se cambian por eje para mantener la estabilidad.'
-        ]
-      },
-      {
-        id: 'escape_fap',
-        keywords: ['fap', 'filtro particulas', 'partículas', 'escape', 'silencioso', 'catalizador', 'egr', 'sonda lambda', 'adblue'],
-        name: 'Escape, EGR, sonda o filtro de partículas (FAP)',
-        cheap: [55, 160],
-        mid: [150, 340],
-        oem: [320, 750],
-        labor: '55 € – 170 € según pieza',
-        tips: [
-          'En válvulas EGR, sensores o sondas, compara alternativas fiables o recambio revisado antes de ir a recambio oficial.',
-          'Una diagnosis previa evita cambiar piezas caras por un fallo de sensor o manguito.'
-        ]
-      },
-      {
-        id: 'iluminacion_carroceria',
-        keywords: ['faro', 'faros', 'piloto', 'retrovisor', 'espejo', 'elevalunas', 'cerradura', 'maneta', 'parachoques', 'pulido'],
-        name: 'Faros, retrovisores, elevalunas o cerraduras',
-        cheap: [28, 85],
-        mid: [80, 175],
-        oem: [165, 340],
-        labor: '35 € – 95 € aprox.',
-        tips: [
-          'En espejos, pilotos, elevalunas o cerraduras, el desguace o recambio alternativo ahorra bastante dinero.',
-          'Revisa si el faro es halógeno, xenón, LED o adaptativo antes de pedirlo.'
+          'Si hay ruidos secos en badenes, revisa copelas, bieletas y silentblocks antes de cambiar piezas mayores.',
+          'Los amortiguadores se sustituyen por eje para mantener el comportamiento del coche.'
         ]
       }
     ];
 
-    function detectPart(queryText) {
-      var q = (queryText || '').toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-
-      var bestMatch = null;
+    function matchPart(text) {
+      var norm = (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var best = null;
       var bestScore = 0;
 
-      PART_DB.forEach(function (entry) {
+      DB.forEach(function (item) {
         var score = 0;
-        entry.keywords.forEach(function (kw) {
-          var kwNorm = kw.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          if (q.indexOf(kwNorm) !== -1) {
-            score += kwNorm.length >= 6 ? 3 : 2;
-          }
+        item.keys.forEach(function (k) {
+          var kn = k.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          if (norm.indexOf(kn) !== -1) score += kn.length >= 6 ? 3 : 2;
         });
         if (score > bestScore) {
           bestScore = score;
-          bestMatch = entry;
+          best = item;
         }
       });
 
-      if (bestMatch) return bestMatch;
-
-      return {
-        id: 'general',
-        keywords: [],
-        name: queryText.trim() || 'Recambio o pieza a consultar',
+      return best || {
+        label: text.trim() || 'Pieza o recambio a consultar',
         cheap: [35, 110],
         mid: [95, 210],
         oem: [190, 390],
-        labor: 'Según tiempo de taller y acceso',
+        labor: 'Según modelo y tiempo de taller',
         tips: [
-          'Cuantos más datos pongas (marca, modelo, año, motorización o referencia), más fácil es encontrar el recambio exacto y económico.',
-          'Podemos revisar si conviene pieza nueva alternativa, reconstruida o de desguace con garantía.'
+          'Añade marca, modelo, año o código de pieza para afinar la búsqueda de precio económico.',
+          'Podemos comparar recambio alternativo, reconstruido o desguace con garantía.'
         ]
       };
     }
 
-    function runAiSearch(e) {
+    function runSearch(e) {
       if (e) e.preventDefault();
+      var veh = (document.getElementById('ai-veh').value || '').trim();
+      var q = (document.getElementById('ai-q').value || '').trim();
+      var prio = document.getElementById('ai-prio').value;
 
-      var vehiculo = (document.getElementById('ai-vehiculo').value || '').trim();
-      var consulta = (document.getElementById('ai-consulta').value || '').trim();
-      var prioridad = document.getElementById('ai-prioridad').value;
+      var queryText = (q + ' ' + veh).trim() || 'recambio coche';
+      var item = matchPart(queryText);
+      var enc = encodeURIComponent(queryText);
 
-      if (!consulta && !vehiculo) {
-        consulta = 'recambio económico para coche';
-      }
+      var out = document.getElementById('ai-out');
+      if (!out) return;
 
-      var combinedText = (consulta + ' ' + vehiculo).trim();
-      var matched = detectPart(combinedText);
-      var searchTerms = encodeURIComponent((vehiculo ? vehiculo + ' ' : '') + (consulta || matched.name));
+      document.getElementById('ai-title').textContent = item.label + (veh ? ' · ' + veh : '');
+      document.getElementById('ai-desc').textContent =
+        'Búsqueda para "' + (q || item.label) + '". ' +
+        (prio === 'barato' ? 'Enfoque: máximo ahorro (alternativa barata / desguace).' : prio === 'oem' ? 'Enfoque: primera marca / tipo original.' : 'Enfoque: equilibrio calidad-precio.') +
+        ' Precios orientativos de pieza antes de validar referencia por bastidor.';
 
-      var outBox = document.getElementById('ai-resultado');
-      var titleEl = document.getElementById('ai-res-titulo');
-      var summaryEl = document.getElementById('ai-res-resumen');
-      var cheapEl = document.getElementById('ai-price-cheap');
-      var midEl = document.getElementById('ai-price-mid');
-      var oemEl = document.getElementById('ai-price-oem');
-      var laborEl = document.getElementById('ai-labor-info');
-      var linksEl = document.getElementById('ai-store-links');
-      var tipsEl = document.getElementById('ai-tips-list');
-      var waBtn = document.getElementById('ai-wa-btn');
-      var formBtn = document.getElementById('ai-fill-form');
+      document.getElementById('p-cheap').textContent = item.cheap[0] + ' € – ' + item.cheap[1] + ' €';
+      document.getElementById('p-mid').textContent = item.mid[0] + ' € – ' + item.mid[1] + ' €';
+      document.getElementById('p-oem').textContent = item.oem[0] + ' € – ' + item.oem[1] + ' €';
+      document.getElementById('p-labor').textContent = 'Mano de obra orientativa: ' + item.labor;
 
-      if (!outBox) return;
+      var linksWrap = document.getElementById('ai-links');
+      linksWrap.innerHTML = '';
+      var portals = [
+        { name: 'Oscaro', url: 'https://www.oscaro.es/es/search?q=' + enc },
+        { name: 'AUTODOC', url: 'https://www.autodoc.es/search?keyword=' + enc },
+        { name: 'RecambiosCoches', url: 'https://www.recambioscoches.es/search?keyword=' + enc },
+        { name: 'Desguaces', url: 'https://www.google.com/search?q=' + encodeURIComponent('desguace ' + queryText) }
+      ];
+      portals.forEach(function (p) {
+        var a = document.createElement('a');
+        a.className = 'ext-pill';
+        a.href = p.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = '↗ ' + p.name;
+        linksWrap.appendChild(a);
+      });
 
-      titleEl.textContent = matched.name + (vehiculo ? ' · ' + vehiculo : '');
-
-      var prioText = prioridad === 'barato'
-        ? 'Prioridad: encontrar la opción más barata posible (alternativa económica, reconstruido o desguace).'
-        : prioridad === 'calidad-precio'
-          ? 'Prioridad: buen equilibrio entre precio ajustado y durabilidad.'
-          : 'Prioridad: recambio de primera marca / equivalente al original.';
-
-      summaryEl.textContent =
-        'Análisis rápido para "' + (consulta || matched.name) + '". ' + prioText +
-        ' Los importes son orientativos de pieza antes de confirmar referencia exacta por bastidor.';
-
-      cheapEl.textContent = matched.cheap[0] + ' € – ' + matched.cheap[1] + ' €';
-      midEl.textContent = matched.mid[0] + ' € – ' + matched.mid[1] + ' €';
-      oemEl.textContent = matched.oem[0] + ' € – ' + matched.oem[1] + ' €';
-      laborEl.textContent = 'Mano de obra orientativa en taller: ' + matched.labor;
-
-      if (linksEl) {
-        linksEl.innerHTML = '';
-        var stores = [
-          { label: 'Buscar en Oscaro', url: 'https://www.oscaro.es/es/search?q=' + searchTerms },
-          { label: 'Buscar en AUTODOC', url: 'https://www.autodoc.es/search?keyword=' + searchTerms },
-          { label: 'Buscar en RecambiosCoches', url: 'https://www.recambioscoches.es/search?keyword=' + searchTerms },
-          { label: 'Desguaces / Piezas usadas', url: 'https://www.google.com/search?q=' + encodeURIComponent('desguace pieza ' + combinedText) }
-        ];
-
-        stores.forEach(function (st) {
-          var a = document.createElement('a');
-          a.className = 'store-link';
-          a.href = st.url;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.textContent = '↗ ' + st.label;
-          linksEl.appendChild(a);
-        });
-      }
-
-      if (tipsEl) {
-        tipsEl.innerHTML = '';
-        matched.tips.forEach(function (t) {
-          var li = document.createElement('li');
-          li.textContent = t;
-          tipsEl.appendChild(li);
-        });
-      }
+      var tipsList = document.getElementById('ai-tips');
+      tipsList.innerHTML = '';
+      item.tips.forEach(function (t) {
+        var li = document.createElement('li');
+        li.textContent = t;
+        tipsList.appendChild(li);
+      });
 
       var waMsg =
-        'Hola Talleres Vizcaino, he buscado recambio en la web:\n' +
-        '• Vehículo: ' + (vehiculo || 'Por indicar') + '\n' +
-        '• Pieza / consulta: ' + (consulta || matched.name) + '\n' +
-        '• Enfoque: ' + (prioridad === 'barato' ? 'Precio más económico / alternativa o desguace' : prioridad === 'calidad-precio' ? 'Calidad-precio' : 'Primera marca / OEM') + '\n' +
-        '¿Me podéis dar disponibilidad y precio cerrado?';
+        'Hola Talleres Vizcaino, quiero consultar precio y disponibilidad de pieza:\n' +
+        '• Vehículo: ' + (veh || 'Por indicar') + '\n' +
+        '• Pieza / consulta: ' + (q || item.label) + '\n' +
+        '• Prioridad: ' + prio;
 
-      if (waBtn) {
-        waBtn.href = waLink(waMsg);
-      }
+      var waAction = document.getElementById('ai-wa-send');
+      if (waAction) waAction.href = buildWa(waMsg);
 
-      if (formBtn) {
-        formBtn.onclick = function () {
-          var tipoSel = document.getElementById('tipo');
-          var msgArea = document.getElementById('mensaje');
-          if (tipoSel) tipoSel.value = 'Presupuesto';
-          if (msgArea) {
-            msgArea.value =
-              'Consulta de pieza barata: ' + (consulta || matched.name) +
-              (vehiculo ? ' | Vehículo: ' + vehiculo : '') +
-              ' | Enfoque: ' + prioridad;
-            msgArea.focus();
-          }
-        };
-      }
-
-      outBox.hidden = false;
+      out.hidden = false;
     }
 
-    aiForm.addEventListener('submit', runAiSearch);
+    aiForm.addEventListener('submit', runSearch);
 
-    // Chips rápidos para probar al instante
-    document.querySelectorAll('[data-preset-query]').forEach(function (chip) {
+    document.querySelectorAll('[data-q]').forEach(function (chip) {
       chip.addEventListener('click', function () {
-        var inp = document.getElementById('ai-consulta');
+        var inp = document.getElementById('ai-q');
         if (inp) {
-          inp.value = chip.getAttribute('data-preset-query');
-          runAiSearch(null);
+          inp.value = chip.getAttribute('data-q');
+          runSearch(null);
         }
       });
     });
   }
 
-  /* --- Formulario de contacto / dudas --- */
-  var contactForm = document.getElementById('form-cita');
-  if (contactForm) {
+  /* --- Formularios de duda / cita (válido tanto para hero como contacto.html) --- */
+  document.querySelectorAll('.js-lead-form').forEach(function (form) {
     var rules = {
-      nombre: function (v) {
-        return v.trim().length >= 2 ? '' : 'Escribe tu nombre.';
-      },
+      nombre: function (v) { return v.trim().length >= 2 ? '' : 'Escribe tu nombre.'; },
       telefono: function (v) {
         return /^(\+34)?[6-9]\d{8}$/.test(v.replace(/\s+/g, ''))
           ? ''
-          : 'Escribe un teléfono válido de 9 cifras (ej. 618 34 89 30).';
+          : 'Teléfono de 9 cifras (ej. 618 34 89 30).';
       },
-      tipo: function (v) {
-        return v ? '' : 'Selecciona qué necesitas.';
-      },
-      mensaje: function (v) {
-        return v.trim().length >= 6
-          ? ''
-          : 'Cuéntanos brevemente tu duda o qué le pasa al coche.';
-      },
-      aviso: function (v, el) {
-        return el.checked ? '' : 'Debes marcar la casilla para continuar.';
-      }
+      tipo: function (v) { return v ? '' : 'Selecciona una opción.'; },
+      mensaje: function (v) { return v.trim().length >= 5 ? '' : 'Cuéntanos brevemente qué necesitas.'; },
+      aviso: function (v, el) { return el.checked ? '' : 'Acepta para continuar.'; }
     };
 
-    function validateField(el) {
+    function check(el) {
       if (!rules[el.name]) return true;
       var msg = rules[el.name](el.value, el);
-      var errEl = document.getElementById('err-' + el.name);
-      if (errEl) errEl.textContent = msg;
+      var err = form.querySelector('[data-err-for="' + el.name + '"]');
+      if (err) err.textContent = msg;
       el.setAttribute('aria-invalid', msg ? 'true' : 'false');
       return !msg;
     }
 
-    contactForm.querySelectorAll('input, select, textarea').forEach(function (el) {
-      el.addEventListener('blur', function () { validateField(el); });
+    form.querySelectorAll('input, select, textarea').forEach(function (el) {
+      el.addEventListener('blur', function () { check(el); });
     });
 
-    contactForm.addEventListener('submit', function (e) {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
       var firstErr = null;
-      var valid = true;
-
-      contactForm.querySelectorAll('input, select, textarea').forEach(function (el) {
-        if (!validateField(el)) {
-          valid = false;
+      var allOk = true;
+      form.querySelectorAll('input, select, textarea').forEach(function (el) {
+        if (!check(el)) {
+          allOk = false;
           if (!firstErr) firstErr = el;
         }
       });
-
-      if (!valid && firstErr) {
+      if (!allOk && firstErr) {
         firstErr.focus();
         return;
       }
 
-      var n = contactForm.nombre.value.trim();
-      var t = contactForm.telefono.value.trim();
-      var tp = contactForm.tipo.value;
-      var m = contactForm.mensaje.value.trim();
+      var n = form.nombre.value.trim();
+      var t = form.telefono.value.trim();
+      var tp = form.tipo.value;
+      var m = form.mensaje.value.trim();
+      var coche = form.coche ? form.coche.value.trim() : '';
 
-      var box = document.getElementById('confirm');
-      var nameEl = document.getElementById('confirm-name');
-      var waSend = document.getElementById('confirm-wa');
-
-      if (box && nameEl) {
-        nameEl.textContent = n;
-        if (waSend) {
-          waSend.href = waLink(
+      var box = form.parentElement.querySelector('.js-confirm');
+      if (box) {
+        var nameSpan = box.querySelector('.js-c-name');
+        var waLink = box.querySelector('.js-c-wa');
+        if (nameSpan) nameSpan.textContent = n;
+        if (waLink) {
+          waLink.href = buildWa(
             'Hola Talleres Vizcaino, soy ' + n + ' (' + t + ').\n' +
-            'Asunto: ' + tp + '\n' +
-            'Mensaje: ' + m
+            (coche ? 'Vehículo: ' + coche + '\n' : '') +
+            'Motivo: ' + tp + '\n' +
+            'Consulta: ' + m
           );
         }
         box.hidden = false;
         box.focus();
       }
     });
-  }
+  });
 
-  /* --- Botón volver arriba --- */
-  var topBtn = document.getElementById('top');
-  if (topBtn) {
+  /* --- Botón subir arriba --- */
+  var upBtn = document.getElementById('scroll-top');
+  if (upBtn) {
     window.addEventListener('scroll', function () {
-      topBtn.classList.toggle('show', window.scrollY > 400);
+      upBtn.classList.toggle('show', window.scrollY > 420);
     }, { passive: true });
-
-    topBtn.addEventListener('click', function () {
+    upBtn.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
