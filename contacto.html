@@ -1,52 +1,173 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contacto | Talleres Vizcaino · Mérida</title>
-<meta name="description" content="Llame al 618 34 89 30 o pida cita y presupuesto.">
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto | Talleres Vizcaino · Mérida</title>
+  <meta name="description" content="Contacta con Talleres Vizcaino en Mérida: llama al 618 34 89 30, escribe por WhatsApp o envía tu duda o solicitud de cita.">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<div class="demo-bar">Página DEMO de ejemplo. Los textos y fotos marcados como «ejemplo» se editarán con los datos reales.</div>
-<header class="site"><div class="wrap">
-<div class="top">
-<a class="logo" href="index.html">Talleres Vizcaino<span>Taller mecánico en Mérida</span></a>
-<div class="a11y" role="group" aria-label="Ayudas de lectura">
-<button type="button" id="btn-font" aria-pressed="false">Letra: Normal</button>
-<button type="button" id="btn-contrast" aria-pressed="false">Contraste: Normal</button>
-</div>
-<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-list">Menú</button>
-</div>
-<nav aria-label="Menú principal"><ul id="menu-list"><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="nosotros.html">El Taller</a></li><li><a href="ubicacion.html">Horario y Ubicación</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
-</div></header>
-<main id="main">
-<div class="page-title"><div class="wrap"><h1>Contacto, cita y presupuesto</h1><p>Llámenos o déjenos sus datos y le contestamos.</p></div></div>
-<section class="block"><div class="wrap grid">
-<div class="card"><h2>Llame ahora</h2>
-<p class="phone-big">618 34 89 30</p>
-<div class="btns"><a class="btn call" href="tel:+34618348930">📞 Llamar ahora</a><button type="button" class="btn alt" data-copy="618 34 89 30">Copiar teléfono</button></div>
-<p id="copied" class="copied" role="status"></p>
-<p>Lunes a jueves 9-14 y 16-19 · Viernes 7-15 · Sábados y domingos cerrado.</p></div>
-<div class="card"><h2>Consulta o cita</h2>
-<form id="form-cita" novalidate>
-<label for="nombre">Su nombre</label><input id="nombre" name="nombre" autocomplete="name" aria-describedby="err-nombre"><p class="err" id="err-nombre"></p>
-<label for="telefono">Su teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="err-telefono"><p class="err" id="err-telefono"></p>
-<label for="tipo">¿Qué necesita?</label><select id="tipo" name="tipo" aria-describedby="err-tipo"><option value="">Elija una opción</option><option>Pedir cita</option><option>Presupuesto</option><option>Tengo una avería</option><option>Revisión o mantenimiento</option></select><p class="err" id="err-tipo"></p>
-<label for="mensaje">Cuéntenos qué le pasa al coche</label><textarea id="mensaje" name="mensaje" rows="4" aria-describedby="err-mensaje"></textarea><p class="err" id="err-mensaje"></p>
-<div class="check"><input type="checkbox" id="aviso" name="aviso" aria-describedby="err-aviso"><label for="aviso">Acepto que el taller use mis datos para contestarme.</label></div><p class="err" id="err-aviso"></p>
-<div class="btns"><button class="btn" type="submit">Enviar consulta</button></div>
-</form>
-<div id="confirm" class="confirm" tabindex="-1" role="status" hidden><h3>✔ ¡Gracias, <span id="confirm-name"></span>!</h3><p>Hemos recibido su consulta. Le llamaremos lo antes posible.</p><p class="note">DEMO: en esta versión el formulario no envía datos; se conectará al correo del taller en la web final.</p></div>
-</div></div></section>
-</main>
-<footer class="site"><div class="wrap grid">
-<div><h3>Talleres Vizcaino</h3><p>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</p></div>
-<div><h3>Llámenos</h3><p><a href="tel:+34618348930">618 34 89 30</a><br>Lun-Jue 9-14 y 16-19 · Vie 7-15</p></div>
-<div><h3>Enlaces</h3><p><a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br><a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a></p></div>
-</div></footer>
-<button type="button" id="top" aria-label="Volver arriba">↑</button>
-<script src="js/main.js"></script>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <div class="topbar-info">
+    <div class="wrap topbar-flex">
+      <div>
+        <span>Av. de Felipe VI, 70 · Mérida</span> ·
+        <a href="tel:+34618348930">618 34 89 30</a>
+      </div>
+      <div>
+        <span>Lun–Jue 9–14 y 16–19 · Vie 7–15</span>
+        <span class="pill-demo">DEMO · Revisión de datos</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site">
+    <div class="wrap header-row">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">TV</span>
+        <span>Talleres Vizcaino<small>Mecánica y mantenimiento · Mérida</small></span>
+      </a>
+
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios y Piezas</a></li>
+          <li><a href="nosotros.html">El Taller</a></li>
+          <li><a href="ubicacion.html">Horario y Mapa</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="a11y-tools" role="group" aria-label="Ajustes de lectura">
+          <button type="button" id="btn-font" aria-pressed="false">Letra A</button>
+          <button type="button" id="btn-contrast" aria-pressed="false">Contraste</button>
+        </div>
+        <a class="btn sm navy" href="contacto.html">Pedir cita</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="wrap">
+        <h1>Contacto, dudas y citas</h1>
+        <p>Llámanos, escríbenos por WhatsApp o déjanos tu consulta aquí abajo.</p>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="wrap grid-2">
+        <div class="card">
+          <h2>Llamada o WhatsApp</h2>
+          <p class="note">Si tienes prisa o una avería, lo más rápido es llamar o mandar un mensaje.</p>
+          <div class="phone-big">618 34 89 30</div>
+          <div class="btns">
+            <a class="btn call" href="tel:+34618348930">Llamar ahora</a>
+            <a class="btn wa" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20duda%20sobre%20mi%20coche." target="_blank" rel="noopener">Abrir WhatsApp</a>
+            <button type="button" class="btn light" data-copy="618 34 89 30">Copiar teléfono</button>
+          </div>
+          <p id="copied" class="copied" role="status"></p>
+
+          <hr style="border:0;border-top:1px solid var(--line);margin:20px 0;">
+          <h3>Horario de atención</h3>
+          <p style="margin-bottom:0">
+            Lunes a jueves: 09:00–14:00 y 16:00–19:00<br>
+            Viernes: 07:00–15:00<br>
+            Sábados y domingos: cerrado
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>Formulario de dudas o cita</h2>
+          <form id="form-cita" novalidate>
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" aria-describedby="err-nombre">
+            <p class="err" id="err-nombre"></p>
+
+            <label for="telefono">Tu teléfono</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Ej. 618 34 89 30" aria-describedby="err-telefono">
+            <p class="err" id="err-telefono"></p>
+
+            <label for="tipo">¿Qué necesitas?</label>
+            <select id="tipo" name="tipo" aria-describedby="err-tipo">
+              <option value="">Elige una opción</option>
+              <option value="Duda mecánica">Resolver una duda</option>
+              <option value="Pedir cita">Pedir cita</option>
+              <option value="Presupuesto">Pedir presupuesto o pieza</option>
+              <option value="Avería">Tengo una avería o testigo encendido</option>
+              <option value="Revisión / ITV">Revisión o pre-ITV</option>
+            </select>
+            <p class="err" id="err-tipo"></p>
+
+            <label for="mensaje">Cuéntanos tu duda o qué le pasa al coche</label>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Modelo, año aproximado y qué notas o necesitas..." aria-describedby="err-mensaje"></textarea>
+            <p class="err" id="err-mensaje"></p>
+
+            <div class="check">
+              <input type="checkbox" id="aviso" name="aviso" aria-describedby="err-aviso">
+              <label for="aviso">Acepto que se utilicen estos datos para responder a mi consulta.</label>
+            </div>
+            <p class="err" id="err-aviso"></p>
+
+            <div class="btns">
+              <button class="btn navy" type="submit">Preparar consulta</button>
+            </div>
+          </form>
+
+          <div id="confirm" class="confirm" tabindex="-1" role="status" hidden>
+            <h3 style="color:#14532d">✓ Consulta lista, <span id="confirm-name"></span></h3>
+            <p style="margin-bottom:12px">
+              Hemos preparado tu mensaje. En esta versión estática no hay servidor de correo conectado, pero puedes mandarlo al instante por WhatsApp con un clic:
+            </p>
+            <a id="confirm-wa" class="btn wa sm" href="#" target="_blank" rel="noopener">Enviar por WhatsApp ahora</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="grid-3">
+        <div>
+          <h3>Talleres Vizcaino</h3>
+          <p>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</p>
+        </div>
+        <div>
+          <h3>Atención directa</h3>
+          <p>
+            Tel: <a href="tel:+34618348930">618 34 89 30</a><br>
+            Lun–Jue 9–14 y 16–19 · Vie 7–15
+          </p>
+        </div>
+        <div>
+          <h3>Enlaces útiles</h3>
+          <p>
+            <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Cómo llegar en Google Maps</a><br>
+            <a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Talleres Vizcaino · Mérida</span>
+        <span>Propuesta de rediseño · Textos marcados como ejemplo pendientes de validar</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fab-group">
+    <a class="wa-float" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
+      <span aria-hidden="true">💬</span>
+      <span class="wa-label">WhatsApp</span>
+    </a>
+    <button type="button" id="top" aria-label="Volver arriba">↑</button>
+  </div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
