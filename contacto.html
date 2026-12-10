@@ -10,71 +10,68 @@
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="topbar-info">
-    <div class="wrap topbar-flex">
+  <div class="topbar">
+    <div class="wrap topbar-inner">
       <div>
         <span>Av. de Felipe VI, 70 · Mérida</span> ·
         <a href="tel:+34618348930">618 34 89 30</a>
       </div>
       <div>
         <span>Lun–Jue 9–14 y 16–19 · Vie 7–15</span>
-        <span class="pill-demo">DEMO · Revisión de datos</span>
+        <span class="demo-pill">DEMO · Revisión de datos</span>
       </div>
     </div>
   </div>
 
   <header class="site">
     <div class="wrap header-row">
-      <a class="logo" href="index.html">
-        <span class="logo-mark" aria-hidden="true">TV</span>
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">TV</span>
         <span>Talleres Vizcaino<small>Mecánica y mantenimiento · Mérida</small></span>
       </a>
 
       <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
 
-      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="servicios.html">Servicios y Piezas</a></li>
+          <li><a href="servicios.html">Servicios y Piezas IA</a></li>
           <li><a href="nosotros.html">El Taller</a></li>
           <li><a href="ubicacion.html">Horario y Mapa</a></li>
           <li><a href="contacto.html" aria-current="page">Contacto</a></li>
         </ul>
       </nav>
 
-      <div class="header-actions">
-        <div class="a11y-tools" role="group" aria-label="Ajustes de lectura">
-          <button type="button" id="btn-font" aria-pressed="false">Letra A</button>
-          <button type="button" id="btn-contrast" aria-pressed="false">Contraste</button>
-        </div>
+      <div class="header-right">
+        <button type="button" class="font-toggle" id="btn-font" aria-pressed="false">Letra A</button>
         <a class="btn sm navy" href="contacto.html">Pedir cita</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="page-head">
+    <div class="page-banner">
       <div class="wrap">
         <h1>Contacto, dudas y citas</h1>
-        <p>Llámanos, escríbenos por WhatsApp o déjanos tu consulta aquí abajo.</p>
+        <p>Habla directamente por teléfono o WhatsApp, o déjanos tu consulta en el formulario.</p>
       </div>
     </div>
 
-    <section class="block">
+    <section class="sec">
       <div class="wrap grid-2">
         <div class="card">
           <h2>Llamada o WhatsApp</h2>
-          <p class="note">Si tienes prisa o una avería, lo más rápido es llamar o mandar un mensaje.</p>
+          <p class="note">Respuesta ágil en horario de taller.</p>
           <div class="phone-big">618 34 89 30</div>
           <div class="btns">
             <a class="btn call" href="tel:+34618348930">Llamar ahora</a>
             <a class="btn wa" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20duda%20sobre%20mi%20coche." target="_blank" rel="noopener">Abrir WhatsApp</a>
-            <button type="button" class="btn light" data-copy="618 34 89 30">Copiar teléfono</button>
+            <button type="button" class="btn white-btn" data-copy="618 34 89 30">Copiar número</button>
           </div>
           <p id="copied" class="copied" role="status"></p>
 
           <hr style="border:0;border-top:1px solid var(--line);margin:20px 0;">
-          <h3>Horario de atención</h3>
+          <h3>Horario</h3>
           <p style="margin-bottom:0">
             Lunes a jueves: 09:00–14:00 y 16:00–19:00<br>
             Viernes: 07:00–15:00<br>
@@ -96,33 +93,33 @@
             <label for="tipo">¿Qué necesitas?</label>
             <select id="tipo" name="tipo" aria-describedby="err-tipo">
               <option value="">Elige una opción</option>
-              <option value="Duda mecánica">Resolver una duda</option>
+              <option value="Duda">Resolver una duda</option>
               <option value="Pedir cita">Pedir cita</option>
-              <option value="Presupuesto">Pedir presupuesto o pieza</option>
-              <option value="Avería">Tengo una avería o testigo encendido</option>
+              <option value="Presupuesto">Presupuesto o pieza</option>
+              <option value="Avería">Tengo una avería</option>
               <option value="Revisión / ITV">Revisión o pre-ITV</option>
             </select>
             <p class="err" id="err-tipo"></p>
 
             <label for="mensaje">Cuéntanos tu duda o qué le pasa al coche</label>
-            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Modelo, año aproximado y qué notas o necesitas..." aria-describedby="err-mensaje"></textarea>
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder="Modelo, año y qué necesitas..." aria-describedby="err-mensaje"></textarea>
             <p class="err" id="err-mensaje"></p>
 
             <div class="check">
               <input type="checkbox" id="aviso" name="aviso" aria-describedby="err-aviso">
-              <label for="aviso">Acepto que se utilicen estos datos para responder a mi consulta.</label>
+              <label for="aviso">Acepto que se utilicen estos datos para contestarme.</label>
             </div>
             <p class="err" id="err-aviso"></p>
 
             <div class="btns">
-              <button class="btn navy" type="submit">Preparar consulta</button>
+              <button class="btn navy" type="submit">Enviar consulta</button>
             </div>
           </form>
 
-          <div id="confirm" class="confirm" tabindex="-1" role="status" hidden>
-            <h3 style="color:#14532d">✓ Consulta lista, <span id="confirm-name"></span></h3>
+          <div id="confirm" class="confirm-box" tabindex="-1" role="status" hidden>
+            <h3 style="color:#14532d">✓ Consulta preparada, <span id="confirm-name"></span></h3>
             <p style="margin-bottom:12px">
-              Hemos preparado tu mensaje. En esta versión estática no hay servidor de correo conectado, pero puedes mandarlo al instante por WhatsApp con un clic:
+              En esta versión estática puedes enviarla directamente por WhatsApp con todos tus datos listos:
             </p>
             <a id="confirm-wa" class="btn wa sm" href="#" target="_blank" rel="noopener">Enviar por WhatsApp ahora</a>
           </div>
@@ -139,31 +136,31 @@
           <p>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</p>
         </div>
         <div>
-          <h3>Atención directa</h3>
+          <h3>Contacto directo</h3>
           <p>
             Tel: <a href="tel:+34618348930">618 34 89 30</a><br>
             Lun–Jue 9–14 y 16–19 · Vie 7–15
           </p>
         </div>
         <div>
-          <h3>Enlaces útiles</h3>
+          <h3>Enlaces</h3>
           <p>
-            <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Cómo llegar en Google Maps</a><br>
+            <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br>
             <a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a>
           </p>
         </div>
       </div>
-      <div class="footer-bottom">
+      <div class="footer-sub">
         <span>© Talleres Vizcaino · Mérida</span>
-        <span>Propuesta de rediseño · Textos marcados como ejemplo pendientes de validar</span>
+        <span>Demo de propuesta comercial · Datos marcados como ejemplo pendientes de validar</span>
       </div>
     </div>
   </footer>
 
-  <div class="fab-group">
-    <a class="wa-float" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
+  <div class="fab-wrap">
+    <a class="wa-fab" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
       <span aria-hidden="true">💬</span>
-      <span class="wa-label">WhatsApp</span>
+      <span class="wa-text">WhatsApp</span>
     </a>
     <button type="button" id="top" aria-label="Volver arriba">↑</button>
   </div>
