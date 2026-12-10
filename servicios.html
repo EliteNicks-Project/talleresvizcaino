@@ -3,95 +3,181 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>El Taller | Talleres Vizcaino · Mérida</title>
-  <meta name="description" content="Conoce Talleres Vizcaino en Mérida: trato cercano, presupuesto previo y 4,9 estrellas en Google.">
+  <title>Servicios y Piezas IA | Talleres Vizcaino · Mérida</title>
+  <meta name="description" content="Servicios de mecánica en Mérida y buscador inteligente de piezas baratas y recambios para coche.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="topbar-info">
-    <div class="wrap topbar-flex">
+  <div class="topbar">
+    <div class="wrap topbar-inner">
       <div>
         <span>Av. de Felipe VI, 70 · Mérida</span> ·
         <a href="tel:+34618348930">618 34 89 30</a>
       </div>
       <div>
         <span>Lun–Jue 9–14 y 16–19 · Vie 7–15</span>
-        <span class="pill-demo">DEMO · Revisión de datos</span>
+        <span class="demo-pill">DEMO · Revisión de datos</span>
       </div>
     </div>
   </div>
 
   <header class="site">
     <div class="wrap header-row">
-      <a class="logo" href="index.html">
-        <span class="logo-mark" aria-hidden="true">TV</span>
+      <a class="brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">TV</span>
         <span>Talleres Vizcaino<small>Mecánica y mantenimiento · Mérida</small></span>
       </a>
 
       <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
 
-      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="servicios.html">Servicios y Piezas</a></li>
-          <li><a href="nosotros.html" aria-current="page">El Taller</a></li>
+          <li><a href="servicios.html" aria-current="page">Servicios y Piezas IA</a></li>
+          <li><a href="nosotros.html">El Taller</a></li>
           <li><a href="ubicacion.html">Horario y Mapa</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
       </nav>
 
-      <div class="header-actions">
-        <div class="a11y-tools" role="group" aria-label="Ajustes de lectura">
-          <button type="button" id="btn-font" aria-pressed="false">Letra A</button>
-          <button type="button" id="btn-contrast" aria-pressed="false">Contraste</button>
-        </div>
+      <div class="header-right">
+        <button type="button" class="font-toggle" id="btn-font" aria-pressed="false">Letra A</button>
         <a class="btn sm navy" href="contacto.html">Pedir cita</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="page-head">
+    <div class="page-banner">
       <div class="wrap">
-        <h1>El Taller</h1>
-        <p>Un equipo cercano en Mérida centrado en resolver averías con honestidad y sin complicaciones.</p>
+        <h1>Servicios y buscador IA de piezas</h1>
+        <p>Filtra los trabajos del taller o busca recambios económicos con orientación de precios, enlaces de comparación y envío directo por WhatsApp.</p>
       </div>
     </div>
 
-    <section class="block">
-      <div class="wrap grid-2">
-        <div>
-          <h2>Cómo trabajamos</h2>
-          <p>
-            En Talleres Vizcaino atendemos a conductores particulares, autónomos y empresas de Mérida y su comarca que buscan un taller de confianza donde les hablen claro.
-          </p>
-          <p>
-            Cuando entra un vehículo, procuramos explicar qué ocurre, qué es urgente de verdad y qué se puede planificar más adelante, buscando siempre soluciones sensatas para tu bolsillo.
-          </p>
-          <p class="note">Texto de ejemplo a revisar y adaptar con los responsables del taller.</p>
-        </div>
+    <section class="sec" id="buscador-ia">
+      <div class="wrap">
+        <div class="ai-parts-panel">
+          <div class="ai-header">
+            <div>
+              <span class="ai-tag">✦ Buscador IA de recambios y ahorro</span>
+              <h2 style="margin:0">Encuentra opciones económicas para tu pieza</h2>
+            </div>
+            <p class="note" style="max-width:34ch;margin:0">Escribe qué pieza necesitas o qué síntoma notas y te damos comparativa de gamas, enlaces de búsqueda y consulta rápida.</p>
+          </div>
 
-        <div class="photo-slot">
-          <strong>FOTO DE EJEMPLO · Equipo de Talleres Vizcaino</strong>
-          <span>Sustituir por fotografía real del equipo o instalaciones.</span>
+          <form id="ai-parts-form">
+            <div class="form-grid">
+              <div>
+                <label for="ai-vehiculo">Vehículo (marca, modelo, año o motor)</label>
+                <input id="ai-vehiculo" type="text" placeholder="Ej. SEAT León 1.6 TDI 2015">
+              </div>
+              <div>
+                <label for="ai-prioridad">¿Qué buscas priorizar?</label>
+                <select id="ai-prioridad">
+                  <option value="barato">Máximo ahorro (alternativa barata / desguace)</option>
+                  <option value="calidad-precio" selected>Equilibrio calidad-precio</option>
+                  <option value="oem">Primera marca / tipo original</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="ai-consulta">¿Qué pieza buscas o qué problema notas?</label>
+            <input id="ai-consulta" type="text" placeholder="Ej. Pastillas de freno delanteras, alternador barato, batería start stop, kit embrague...">
+
+            <div class="quick-chips" aria-label="Ejemplos rápidos">
+              <button type="button" class="chip-btn" data-preset-query="pastillas y discos de freno baratos">Frenos baratos</button>
+              <button type="button" class="chip-btn" data-preset-query="bateria start stop economica">Batería Start-Stop</button>
+              <button type="button" class="chip-btn" data-preset-query="kit embrague economico">Kit embrague</button>
+              <button type="button" class="chip-btn" data-preset-query="alternador reconstruido o barato">Alternador económico</button>
+              <button type="button" class="chip-btn" data-preset-query="kit distribucion y bomba de agua">Kit distribución</button>
+            </div>
+
+            <div class="btns">
+              <button type="submit" class="btn amber">Analizar y buscar opciones</button>
+            </div>
+          </form>
+
+          <div id="ai-resultado" class="ai-output" hidden>
+            <h3 id="ai-res-titulo"></h3>
+            <p class="note" id="ai-res-resumen"></p>
+
+            <div class="price-compare">
+              <div class="price-box cheap">
+                <span class="lbl">Opción económica / desguace</span>
+                <div class="val" id="ai-price-cheap">—</div>
+                <div class="desc">Ideal para ajustar presupuesto</div>
+              </div>
+              <div class="price-box">
+                <span class="lbl">Gama equilibrada</span>
+                <div class="val" id="ai-price-mid">—</div>
+                <div class="desc">Marcas recambistas habituales</div>
+              </div>
+              <div class="price-box">
+                <span class="lbl">Primera marca / OEM</span>
+                <div class="val" id="ai-price-oem">—</div>
+                <div class="desc">Estándar fabricante</div>
+              </div>
+            </div>
+
+            <p style="font-weight:700;color:var(--navy);margin-bottom:6px" id="ai-labor-info"></p>
+
+            <p class="note" style="margin-bottom:4px"><strong>Comparar precios online en tiendas y desguaces:</strong></p>
+            <div id="ai-store-links" class="store-links"></div>
+
+            <ul id="ai-tips-list" class="ai-tips"></ul>
+
+            <div class="btns">
+              <a id="ai-wa-btn" class="btn wa sm" href="#" target="_blank" rel="noopener">Consultar precio exacto por WhatsApp</a>
+              <a id="ai-fill-form" class="btn sm white-btn" href="contacto.html#form-cita">Pasar al formulario de contacto</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="block tight-top">
+    <section class="sec compact-top">
       <div class="wrap">
-        <div class="card" style="text-align:center; padding:32px;">
-          <div class="phone-big" style="font-size:2.6rem; margin-bottom:4px;">4,9 ★</div>
-          <p style="margin-bottom:4px;"><strong>Valoración media en Google con 37 reseñas</strong></p>
-          <p class="note" style="margin-bottom:18px;">Gracias a quienes confían su coche a nuestro taller.</p>
-          <div class="btns" style="justify-content:center; margin-top:0;">
-            <a class="btn call" href="tel:+34618348930">Llamar al 618 34 89 30</a>
-            <a class="btn wa" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener">Consultar por WhatsApp</a>
-            <a class="btn light" href="contacto.html">Ir al formulario</a>
+        <div class="sec-top">
+          <div>
+            <h2>Servicios del taller</h2>
+            <p>Filtra por especialidad para ver qué trabajamos.</p>
           </div>
         </div>
+
+        <div class="filters" role="group" aria-label="Filtrar servicios">
+          <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" data-filter="mant" aria-pressed="false">Mantenimiento e ITV</button>
+          <button type="button" data-filter="aver" aria-pressed="false">Diagnosis y motor</button>
+          <button type="button" data-filter="freno" aria-pressed="false">Frenos y suspensión</button>
+          <button type="button" data-filter="conf" aria-pressed="false">Clima y electrónica</button>
+        </div>
+        <p id="filter-status" class="note" role="status">Mostrando 16 servicios.</p>
+
+        <div class="grid-4">
+          <article class="card" data-cat="mant"><div class="ico-box" aria-hidden="true">🛢️</div><h3>Aceite y filtros</h3><p>Cambio de aceite y filtros de aceite, aire, habitáculo o combustible.</p></article>
+          <article class="card" data-cat="mant"><div class="ico-box" aria-hidden="true">🔋</div><h3>Baterías</h3><p>Comprobación de carga y cambio de batería estándar, EFB o AGM.</p></article>
+          <article class="card" data-cat="mant"><div class="ico-box" aria-hidden="true">✅</div><h3>Revisión pre-ITV</h3><p>Revisión de puntos clave antes de pasar la inspección técnica.</p></article>
+          <article class="card" data-cat="mant"><div class="ico-box" aria-hidden="true">⚙️</div><h3>Kit de distribución</h3><p>Sustitución programada según kilometraje o antigüedad del motor.</p></article>
+
+          <article class="card" data-cat="aver"><div class="ico-box amber" aria-hidden="true">🩺</div><h3>Diagnosis electrónica</h3><p>Lectura de fallos y comprobación de sensores y averías.</p></article>
+          <article class="card" data-cat="aver"><div class="ico-box amber" aria-hidden="true">🔩</div><h3>Motor y embrague</h3><p>Reparación de averías mecánicas, embragues e inyección.</p></article>
+          <article class="card" data-cat="aver"><div class="ico-box amber" aria-hidden="true">💨</div><h3>Filtro antipartículas (FAP)</h3><p>Revisión y solución ante avisos de saturación o gases.</p></article>
+          <article class="card" data-cat="aver"><div class="ico-box amber" aria-hidden="true">🖥️</div><h3>Centralitas</h3><p>Diagnóstico y programación con equipos específicos.</p></article>
+
+          <article class="card" data-cat="freno"><div class="ico-box" aria-hidden="true">🛑</div><h3>Frenos</h3><p>Pastillas, discos, pinzas y revisión del sistema de frenado.</p></article>
+          <article class="card" data-cat="freno"><div class="ico-box" aria-hidden="true">🛞</div><h3>Neumáticos</h3><p>Montaje, equilibrado y control de profundidad y desgaste.</p></article>
+          <article class="card" data-cat="freno"><div class="ico-box" aria-hidden="true">🚙</div><h3>Suspensión y escape</h3><p>Amortiguadores, rótulas, silentblocks y líneas de escape.</p></article>
+          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">❄️</div><h3>Aire acondicionado</h3><p>Revisión de fugas, carga y puesta a punto de climatización.</p></article>
+
+          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">🪟</div><h3>Elevalunas y cierres</h3><p>Reparación de motores, guías de ventanilla y cerraduras.</p></article>
+          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">🔊</div><h3>Sonido y manos libres</h3><p>Instalación y revisión de equipos multimedia y conectividad.</p></article>
+          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">💡</div><h3>Pulido de faros</h3><p>Recuperación de faros amarillentos para mejorar la visibilidad nocturna.</p></article>
+          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">🔗</div><h3>Enganches de remolque</h3><p>Montaje y revisión de enganches y conexión eléctrica.</p></article>
+        </div>
+        <p class="note" style="margin-top:14px">Textos orientativos de ejemplo basados en los servicios del taller.</p>
       </div>
     </section>
   </main>
@@ -104,31 +190,31 @@
           <p>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</p>
         </div>
         <div>
-          <h3>Atención directa</h3>
+          <h3>Contacto directo</h3>
           <p>
             Tel: <a href="tel:+34618348930">618 34 89 30</a><br>
             Lun–Jue 9–14 y 16–19 · Vie 7–15
           </p>
         </div>
         <div>
-          <h3>Enlaces útiles</h3>
+          <h3>Enlaces</h3>
           <p>
-            <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Cómo llegar en Google Maps</a><br>
+            <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br>
             <a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a>
           </p>
         </div>
       </div>
-      <div class="footer-bottom">
+      <div class="footer-sub">
         <span>© Talleres Vizcaino · Mérida</span>
-        <span>Propuesta de rediseño · Textos marcados como ejemplo pendientes de validar</span>
+        <span>Demo de propuesta comercial · Datos marcados como ejemplo pendientes de validar</span>
       </div>
     </div>
   </footer>
 
-  <div class="fab-group">
-    <a class="wa-float" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
+  <div class="fab-wrap">
+    <a class="wa-fab" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
       <span aria-hidden="true">💬</span>
-      <span class="wa-label">WhatsApp</span>
+      <span class="wa-text">WhatsApp</span>
     </a>
     <button type="button" id="top" aria-label="Volver arriba">↑</button>
   </div>
