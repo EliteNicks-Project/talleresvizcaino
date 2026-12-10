@@ -5,34 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El Taller | Talleres Vizcaino · Mérida</title>
   <meta name="description" content="Conoce Talleres Vizcaino en Mérida: trato cercano, presupuesto previo y 4,9 estrellas en Google.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="topbar">
-    <div class="wrap topbar-inner">
+  <div class="top-strip">
+    <div class="wrap top-strip-flex">
       <div>
-        <span>Av. de Felipe VI, 70 · Mérida</span> ·
+        <span>Av. de Felipe VI, 70 · 06800 Mérida</span> ·
         <a href="tel:+34618348930">618 34 89 30</a>
       </div>
       <div>
         <span>Lun–Jue 9–14 y 16–19 · Vie 7–15</span>
-        <span class="demo-pill">DEMO · Revisión de datos</span>
+        <span class="demo-badge">DEMO</span>
       </div>
     </div>
   </div>
 
-  <header class="site">
-    <div class="wrap header-row">
+  <header class="site-header">
+    <div class="wrap nav-bar">
       <a class="brand" href="index.html">
-        <span class="brand-badge" aria-hidden="true">TV</span>
-        <span>Talleres Vizcaino<small>Mecánica y mantenimiento · Mérida</small></span>
+        <span class="brand-icon" aria-hidden="true">TV</span>
+        <span>
+          <span class="brand-name">Talleres Vizcaino</span>
+          <span class="brand-sub">Taller mecánico · Mérida</span>
+        </span>
       </a>
 
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
 
-      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+      <nav class="nav" id="main-nav" aria-label="Menú principal">
         <ul>
           <li><a href="index.html">Inicio</a></li>
           <li><a href="servicios.html">Servicios y Piezas IA</a></li>
@@ -42,58 +48,59 @@
         </ul>
       </nav>
 
-      <div class="header-right">
-        <button type="button" class="font-toggle" id="btn-font" aria-pressed="false">Letra A</button>
-        <a class="btn sm navy" href="contacto.html">Pedir cita</a>
+      <div class="header-cta">
+        <button type="button" class="btn-font" id="btn-font" aria-pressed="false">Letra A</button>
+        <a class="btn sm primary-amber" href="contacto.html">Pedir Cita</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="page-banner">
+    <div class="sub-hero">
       <div class="wrap">
+        <div class="location-pill">🔧 Quiénes somos</div>
         <h1>El Taller</h1>
-        <p>Atención cercana, explicación clara de cada avería y compromiso en Mérida.</p>
+        <p>Atención directa, explicación clara y compromiso con cada vehículo en Mérida.</p>
       </div>
     </div>
 
-    <section class="sec">
+    <section class="band-dark">
       <div class="wrap grid-2">
-        <div>
-          <h2>Trabajo claro y de confianza</h2>
-          <p>
-            En Talleres Vizcaino atendemos tanto a particulares como a profesionales y flotas ligeras en Mérida y su entorno. Nos importa que sepas qué tiene tu coche y por qué se hace cada intervención.
+        <div data-reveal="left">
+          <h2>Trato cercano y sin letra pequeña</h2>
+          <p class="hero-sub" style="font-size:1rem">
+            En Talleres Vizcaino cuidamos coches, furgonetas y vehículos de trabajo en Mérida y su comarca. Nos gusta que entiendas qué se le hace a tu vehículo y por qué.
           </p>
-          <p>
-            Buscamos siempre equilibrar seguridad, vida útil del vehículo y coste final, informándote antes de realizar reparaciones.
+          <p class="hero-sub" style="font-size:1rem">
+            Informamos del alcance de la reparación y del presupuesto antes de empezar, buscando siempre soluciones honestas y duraderas.
           </p>
-          <p class="note">Texto de ejemplo a revisar y personalizar con los datos del taller.</p>
+          <p class="note-light">Texto de ejemplo a revisar con el taller.</p>
         </div>
 
-        <div class="visual-frame">
-          <strong>FOTO DE EJEMPLO · Equipo y taller en Mérida</strong>
-          <span>Sustituir por fotografía real del taller.</span>
+        <div class="photo-box" data-reveal="right">
+          <strong>FOTO DE EJEMPLO · Equipo del taller</strong>
+          <span>Sustituir por fotografía real del equipo o instalaciones.</span>
         </div>
       </div>
     </section>
 
-    <section class="sec compact-top">
+    <section class="band-white">
       <div class="wrap">
-        <div class="card" style="text-align:center;padding:32px;">
-          <div class="phone-big" style="font-size:2.6rem;margin-bottom:4px;">4,9 ★</div>
-          <p style="margin-bottom:4px;"><strong>37 reseñas en Google</strong></p>
-          <p class="note" style="margin-bottom:18px;">Respaldo de clientes que ya han pasado por el taller.</p>
-          <div class="btns" style="justify-content:center;margin-top:0;">
-            <a class="btn call" href="tel:+34618348930">Llamar al 618 34 89 30</a>
-            <a class="btn wa" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-            <a class="btn white-btn" href="contacto.html">Ir al formulario</a>
+        <div class="card-white" style="text-align:center;padding:34px" data-reveal>
+          <div class="phone-xl" style="font-size:2.8rem;margin-bottom:4px">4,9 ★</div>
+          <p style="margin-bottom:4px"><strong>37 reseñas en Google</strong></p>
+          <p class="note-dark" style="margin-bottom:20px">Gracias a nuestros clientes por su confianza en el día a día.</p>
+          <div class="btn-row" style="justify-content:center;margin-top:0">
+            <a class="btn green-btn" href="tel:+34618348930">Llamar: 618 34 89 30</a>
+            <a class="btn primary-amber" href="contacto.html">Pedir Cita o Consulta</a>
+            <a class="btn primary-blue" href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Cómo llegar</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site">
+  <footer class="site-footer">
     <div class="wrap">
       <div class="grid-3">
         <div>
@@ -108,26 +115,26 @@
           </p>
         </div>
         <div>
-          <h3>Enlaces</h3>
+          <h3>Enlaces útiles</h3>
           <p>
             <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br>
             <a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a>
           </p>
         </div>
       </div>
-      <div class="footer-sub">
+      <div class="footer-bar">
         <span>© Talleres Vizcaino · Mérida</span>
-        <span>Demo de propuesta comercial · Datos marcados como ejemplo pendientes de validar</span>
+        <span>Propuesta de rediseño · Datos marcados como ejemplo pendientes de validar</span>
       </div>
     </div>
   </footer>
 
-  <div class="fab-wrap">
-    <a class="wa-fab" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
+  <div class="fab-stack">
+    <a class="wa-btn-float" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
       <span aria-hidden="true">💬</span>
-      <span class="wa-text">WhatsApp</span>
+      <span class="wa-lbl">WhatsApp</span>
     </a>
-    <button type="button" id="top" aria-label="Volver arriba">↑</button>
+    <button type="button" id="scroll-top" aria-label="Volver arriba">↑</button>
   </div>
 
   <script src="js/main.js"></script>
