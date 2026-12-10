@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | Talleres Vizcaino · Mérida</title>
+<meta name="description" content="Llame al 618 34 89 30 o pida cita y presupuesto.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="demo-bar">Página DEMO de ejemplo. Los textos y fotos marcados como «ejemplo» se editarán con los datos reales.</div>
+<header class="site"><div class="wrap">
+<div class="top">
+<a class="logo" href="index.html">Talleres Vizcaino<span>Taller mecánico en Mérida</span></a>
+<div class="a11y" role="group" aria-label="Ayudas de lectura">
+<button type="button" id="btn-font" aria-pressed="false">Letra: Normal</button>
+<button type="button" id="btn-contrast" aria-pressed="false">Contraste: Normal</button>
+</div>
+<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-list">Menú</button>
+</div>
+<nav aria-label="Menú principal"><ul id="menu-list"><li><a href="index.html">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="nosotros.html">El Taller</a></li><li><a href="ubicacion.html">Horario y Ubicación</a></li><li><a href="contacto.html" aria-current="page">Contacto</a></li></ul></nav>
+</div></header>
+<main id="main">
+<div class="page-title"><div class="wrap"><h1>Contacto, cita y presupuesto</h1><p>Llámenos o déjenos sus datos y le contestamos.</p></div></div>
+<section class="block"><div class="wrap grid">
+<div class="card"><h2>Llame ahora</h2>
+<p class="phone-big">618 34 89 30</p>
+<div class="btns"><a class="btn call" href="tel:+34618348930">📞 Llamar ahora</a><button type="button" class="btn alt" data-copy="618 34 89 30">Copiar teléfono</button></div>
+<p id="copied" class="copied" role="status"></p>
+<p>Lunes a jueves 9-14 y 16-19 · Viernes 7-15 · Sábados y domingos cerrado.</p></div>
+<div class="card"><h2>Consulta o cita</h2>
+<form id="form-cita" novalidate>
+<label for="nombre">Su nombre</label><input id="nombre" name="nombre" autocomplete="name" aria-describedby="err-nombre"><p class="err" id="err-nombre"></p>
+<label for="telefono">Su teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="err-telefono"><p class="err" id="err-telefono"></p>
+<label for="tipo">¿Qué necesita?</label><select id="tipo" name="tipo" aria-describedby="err-tipo"><option value="">Elija una opción</option><option>Pedir cita</option><option>Presupuesto</option><option>Tengo una avería</option><option>Revisión o mantenimiento</option></select><p class="err" id="err-tipo"></p>
+<label for="mensaje">Cuéntenos qué le pasa al coche</label><textarea id="mensaje" name="mensaje" rows="4" aria-describedby="err-mensaje"></textarea><p class="err" id="err-mensaje"></p>
+<div class="check"><input type="checkbox" id="aviso" name="aviso" aria-describedby="err-aviso"><label for="aviso">Acepto que el taller use mis datos para contestarme.</label></div><p class="err" id="err-aviso"></p>
+<div class="btns"><button class="btn" type="submit">Enviar consulta</button></div>
+</form>
+<div id="confirm" class="confirm" tabindex="-1" role="status" hidden><h3>✔ ¡Gracias, <span id="confirm-name"></span>!</h3><p>Hemos recibido su consulta. Le llamaremos lo antes posible.</p><p class="note">DEMO: en esta versión el formulario no envía datos; se conectará al correo del taller en la web final.</p></div>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap grid">
+<div><h3>Talleres Vizcaino</h3><p>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</p></div>
+<div><h3>Llámenos</h3><p><a href="tel:+34618348930">618 34 89 30</a><br>Lun-Jue 9-14 y 16-19 · Vie 7-15</p></div>
+<div><h3>Enlaces</h3><p><a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br><a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a></p></div>
+</div></footer>
+<button type="button" id="top" aria-label="Volver arriba">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>
