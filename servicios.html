@@ -4,35 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Servicios y Piezas IA | Talleres Vizcaino · Mérida</title>
-  <meta name="description" content="Servicios de mecánica en Mérida y buscador inteligente de piezas baratas y recambios para coche.">
+  <meta name="description" content="Buscador IA de piezas baratas y recambios para coche, más servicios de mecánica y mantenimiento en Mérida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="topbar">
-    <div class="wrap topbar-inner">
+  <div class="top-strip">
+    <div class="wrap top-strip-flex">
       <div>
-        <span>Av. de Felipe VI, 70 · Mérida</span> ·
+        <span>Av. de Felipe VI, 70 · 06800 Mérida</span> ·
         <a href="tel:+34618348930">618 34 89 30</a>
       </div>
       <div>
         <span>Lun–Jue 9–14 y 16–19 · Vie 7–15</span>
-        <span class="demo-pill">DEMO · Revisión de datos</span>
+        <span class="demo-badge">DEMO</span>
       </div>
     </div>
   </div>
 
-  <header class="site">
-    <div class="wrap header-row">
+  <header class="site-header">
+    <div class="wrap nav-bar">
       <a class="brand" href="index.html">
-        <span class="brand-badge" aria-hidden="true">TV</span>
-        <span>Talleres Vizcaino<small>Mecánica y mantenimiento · Mérida</small></span>
+        <span class="brand-icon" aria-hidden="true">TV</span>
+        <span>
+          <span class="brand-name">Talleres Vizcaino</span>
+          <span class="brand-sub">Taller mecánico · Mérida</span>
+        </span>
       </a>
 
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
 
-      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+      <nav class="nav" id="main-nav" aria-label="Menú principal">
         <ul>
           <li><a href="index.html">Inicio</a></li>
           <li><a href="servicios.html" aria-current="page">Servicios y Piezas IA</a></li>
@@ -42,41 +48,38 @@
         </ul>
       </nav>
 
-      <div class="header-right">
-        <button type="button" class="font-toggle" id="btn-font" aria-pressed="false">Letra A</button>
-        <a class="btn sm navy" href="contacto.html">Pedir cita</a>
+      <div class="header-cta">
+        <button type="button" class="btn-font" id="btn-font" aria-pressed="false">Letra A</button>
+        <a class="btn sm primary-amber" href="contacto.html">Pedir Cita</a>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="page-banner">
+    <div class="sub-hero">
       <div class="wrap">
-        <h1>Servicios y buscador IA de piezas</h1>
-        <p>Filtra los trabajos del taller o busca recambios económicos con orientación de precios, enlaces de comparación y envío directo por WhatsApp.</p>
+        <div class="location-pill">⚡ Recambios y Mecánica</div>
+        <h1>Servicios y buscador IA de piezas baratas</h1>
+        <p>Busca opciones económicas de recambios para tu vehículo o filtra los servicios que realizamos en el taller.</p>
       </div>
     </div>
 
-    <section class="sec" id="buscador-ia">
+    <section class="band-dark" id="buscador-ia">
       <div class="wrap">
-        <div class="ai-parts-panel">
-          <div class="ai-header">
-            <div>
-              <span class="ai-tag">✦ Buscador IA de recambios y ahorro</span>
-              <h2 style="margin:0">Encuentra opciones económicas para tu pieza</h2>
-            </div>
-            <p class="note" style="max-width:34ch;margin:0">Escribe qué pieza necesitas o qué síntoma notas y te damos comparativa de gamas, enlaces de búsqueda y consulta rápida.</p>
-          </div>
+        <div class="ai-box" data-reveal>
+          <span class="ai-badge">✦ Asistente IA de piezas y ahorro</span>
+          <h2 style="color:#fff">Busca piezas económicas y orienta tu presupuesto</h2>
+          <p class="note-light">Escribe qué recambio necesitas o qué nota el coche y te mostramos rangos baratos/estándar/OEM, enlaces de comparación y envío directo por WhatsApp.</p>
 
           <form id="ai-parts-form">
-            <div class="form-grid">
+            <div class="form-2">
               <div>
-                <label for="ai-vehiculo">Vehículo (marca, modelo, año o motor)</label>
-                <input id="ai-vehiculo" type="text" placeholder="Ej. SEAT León 1.6 TDI 2015">
+                <label for="ai-veh">Vehículo (marca, modelo, año o motor)</label>
+                <input id="ai-veh" type="text" placeholder="Ej. Volkswagen Golf 2.0 TDI 2014">
               </div>
               <div>
-                <label for="ai-prioridad">¿Qué buscas priorizar?</label>
-                <select id="ai-prioridad">
+                <label for="ai-prio">¿Qué buscas?</label>
+                <select id="ai-prio">
                   <option value="barato">Máximo ahorro (alternativa barata / desguace)</option>
                   <option value="calidad-precio" selected>Equilibrio calidad-precio</option>
                   <option value="oem">Primera marca / tipo original</option>
@@ -84,105 +87,104 @@
               </div>
             </div>
 
-            <label for="ai-consulta">¿Qué pieza buscas o qué problema notas?</label>
-            <input id="ai-consulta" type="text" placeholder="Ej. Pastillas de freno delanteras, alternador barato, batería start stop, kit embrague...">
+            <label for="ai-q">Pieza, recambio o síntoma</label>
+            <input id="ai-q" type="text" placeholder="Ej. Pastillas de freno delanteras baratas, alternador, batería start stop, embrague...">
 
-            <div class="quick-chips" aria-label="Ejemplos rápidos">
-              <button type="button" class="chip-btn" data-preset-query="pastillas y discos de freno baratos">Frenos baratos</button>
-              <button type="button" class="chip-btn" data-preset-query="bateria start stop economica">Batería Start-Stop</button>
-              <button type="button" class="chip-btn" data-preset-query="kit embrague economico">Kit embrague</button>
-              <button type="button" class="chip-btn" data-preset-query="alternador reconstruido o barato">Alternador económico</button>
-              <button type="button" class="chip-btn" data-preset-query="kit distribucion y bomba de agua">Kit distribución</button>
+            <div class="preset-bar">
+              <button type="button" class="preset-chip" data-q="pastillas y discos de freno baratos">Frenos baratos</button>
+              <button type="button" class="preset-chip" data-q="bateria start stop economica">Batería Start-Stop</button>
+              <button type="button" class="preset-chip" data-q="kit embrague economico">Kit embrague</button>
+              <button type="button" class="preset-chip" data-q="alternador reconstruido o barato">Alternador económico</button>
+              <button type="button" class="preset-chip" data-q="kit distribucion y bomba de agua">Kit distribución</button>
             </div>
 
-            <div class="btns">
-              <button type="submit" class="btn amber">Analizar y buscar opciones</button>
+            <div class="btn-row">
+              <button type="submit" class="btn primary-amber">Buscar opciones con IA</button>
             </div>
           </form>
 
-          <div id="ai-resultado" class="ai-output" hidden>
-            <h3 id="ai-res-titulo"></h3>
-            <p class="note" id="ai-res-resumen"></p>
+          <div id="ai-out" class="ai-result" hidden>
+            <h3 id="ai-title"></h3>
+            <p class="note-dark" id="ai-desc"></p>
 
-            <div class="price-compare">
-              <div class="price-box cheap">
-                <span class="lbl">Opción económica / desguace</span>
-                <div class="val" id="ai-price-cheap">—</div>
-                <div class="desc">Ideal para ajustar presupuesto</div>
+            <div class="tiers-grid">
+              <div class="tier-card best-save">
+                <span class="t-title">Opción económica / desguace</span>
+                <div class="t-price" id="p-cheap">—</div>
+                <div class="t-sub">Para ajustar el gasto al máximo</div>
               </div>
-              <div class="price-box">
-                <span class="lbl">Gama equilibrada</span>
-                <div class="val" id="ai-price-mid">—</div>
-                <div class="desc">Marcas recambistas habituales</div>
+              <div class="tier-card">
+                <span class="t-title">Gama equilibrada</span>
+                <div class="t-price" id="p-mid">—</div>
+                <div class="t-sub">Marcas recambistas habituales</div>
               </div>
-              <div class="price-box">
-                <span class="lbl">Primera marca / OEM</span>
-                <div class="val" id="ai-price-oem">—</div>
-                <div class="desc">Estándar fabricante</div>
+              <div class="tier-card">
+                <span class="t-title">Primera marca / OEM</span>
+                <div class="t-price" id="p-oem">—</div>
+                <div class="t-sub">Equivalente original</div>
               </div>
             </div>
 
-            <p style="font-weight:700;color:var(--navy);margin-bottom:6px" id="ai-labor-info"></p>
+            <p style="font-weight:800;color:var(--ink-dark);margin-bottom:6px" id="p-labor"></p>
+            <p class="note-dark" style="margin-bottom:4px"><strong>Comparar precios y desguaces online:</strong></p>
+            <div id="ai-links" class="links-row"></div>
 
-            <p class="note" style="margin-bottom:4px"><strong>Comparar precios online en tiendas y desguaces:</strong></p>
-            <div id="ai-store-links" class="store-links"></div>
+            <ul id="ai-tips" class="tips-ul"></ul>
 
-            <ul id="ai-tips-list" class="ai-tips"></ul>
-
-            <div class="btns">
-              <a id="ai-wa-btn" class="btn wa sm" href="#" target="_blank" rel="noopener">Consultar precio exacto por WhatsApp</a>
-              <a id="ai-fill-form" class="btn sm white-btn" href="contacto.html#form-cita">Pasar al formulario de contacto</a>
+            <div class="btn-row">
+              <a id="ai-wa-send" class="btn sm green-btn" href="#" target="_blank" rel="noopener">Consultar precio exacto por WhatsApp</a>
+              <a class="btn sm primary-blue" href="contacto.html">Ir a contacto y cita</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec compact-top">
+    <section class="band-white">
       <div class="wrap">
-        <div class="sec-top">
+        <div class="band-head" data-reveal>
           <div>
             <h2>Servicios del taller</h2>
-            <p>Filtra por especialidad para ver qué trabajamos.</p>
+            <p>Filtra por especialidad para ver qué trabajamos en Mérida.</p>
           </div>
         </div>
 
-        <div class="filters" role="group" aria-label="Filtrar servicios">
-          <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
-          <button type="button" data-filter="mant" aria-pressed="false">Mantenimiento e ITV</button>
-          <button type="button" data-filter="aver" aria-pressed="false">Diagnosis y motor</button>
-          <button type="button" data-filter="freno" aria-pressed="false">Frenos y suspensión</button>
-          <button type="button" data-filter="conf" aria-pressed="false">Clima y electrónica</button>
+        <div class="filter-pills" role="group" aria-label="Filtrar servicios">
+          <button type="button" data-filter="todos" aria-pressed="true" style="color:var(--ink-dark);background:#e8f1fd;border-color:#c2d2e8">Todos</button>
+          <button type="button" data-filter="mant" aria-pressed="false" style="color:var(--ink-dark);background:#f4f8fd;border-color:#c2d2e8">Mantenimiento e ITV</button>
+          <button type="button" data-filter="aver" aria-pressed="false" style="color:var(--ink-dark);background:#f4f8fd;border-color:#c2d2e8">Diagnosis y motor</button>
+          <button type="button" data-filter="freno" aria-pressed="false" style="color:var(--ink-dark);background:#f4f8fd;border-color:#c2d2e8">Frenos y suspensión</button>
+          <button type="button" data-filter="conf" aria-pressed="false" style="color:var(--ink-dark);background:#f4f8fd;border-color:#c2d2e8">Clima y electrónica</button>
         </div>
-        <p id="filter-status" class="note" role="status">Mostrando 16 servicios.</p>
+        <p id="filter-count" class="note-dark" role="status">Mostrando 16 servicios.</p>
 
         <div class="grid-4">
-          <article class="card" data-cat="mant"><div class="ico-box" aria-hidden="true">🛢️</div><h3>Aceite y filtros</h3><p>Cambio de aceite y filtros de aceite, aire, habitáculo o combustible.</p></article>
-          <article class="card" data-cat="mant"><div class="ico-box" aria-hidden="true">🔋</div><h3>Baterías</h3><p>Comprobación de carga y cambio de batería estándar, EFB o AGM.</p></article>
-          <article class="card" data-cat="mant"><div class="ico-box" aria-hidden="true">✅</div><h3>Revisión pre-ITV</h3><p>Revisión de puntos clave antes de pasar la inspección técnica.</p></article>
-          <article class="card" data-cat="mant"><div class="ico-box" aria-hidden="true">⚙️</div><h3>Kit de distribución</h3><p>Sustitución programada según kilometraje o antigüedad del motor.</p></article>
+          <article class="card-white" data-cat="mant" data-reveal><div class="ico-pill" aria-hidden="true">🛢️</div><h3>Aceite y filtros</h3><p>Cambio de aceite y filtros de aceite, aire, habitáculo o combustible.</p></article>
+          <article class="card-white" data-cat="mant" data-reveal><div class="ico-pill" aria-hidden="true">🔋</div><h3>Baterías</h3><p>Comprobación de carga y sustitución de batería estándar, EFB o AGM.</p></article>
+          <article class="card-white" data-cat="mant" data-reveal><div class="ico-pill" aria-hidden="true">✅</div><h3>Revisión pre-ITV</h3><p>Revisión de puntos clave antes de pasar la inspección técnica.</p></article>
+          <article class="card-white" data-cat="mant" data-reveal><div class="ico-pill" aria-hidden="true">⚙️</div><h3>Kit de distribución</h3><p>Sustitución programada según kilometraje o antigüedad del motor.</p></article>
 
-          <article class="card" data-cat="aver"><div class="ico-box amber" aria-hidden="true">🩺</div><h3>Diagnosis electrónica</h3><p>Lectura de fallos y comprobación de sensores y averías.</p></article>
-          <article class="card" data-cat="aver"><div class="ico-box amber" aria-hidden="true">🔩</div><h3>Motor y embrague</h3><p>Reparación de averías mecánicas, embragues e inyección.</p></article>
-          <article class="card" data-cat="aver"><div class="ico-box amber" aria-hidden="true">💨</div><h3>Filtro antipartículas (FAP)</h3><p>Revisión y solución ante avisos de saturación o gases.</p></article>
-          <article class="card" data-cat="aver"><div class="ico-box amber" aria-hidden="true">🖥️</div><h3>Centralitas</h3><p>Diagnóstico y programación con equipos específicos.</p></article>
+          <article class="card-white" data-cat="aver" data-reveal><div class="ico-pill gold" aria-hidden="true">🩺</div><h3>Diagnosis electrónica</h3><p>Lectura de fallos y comprobación de sensores y averías.</p></article>
+          <article class="card-white" data-cat="aver" data-reveal><div class="ico-pill gold" aria-hidden="true">🔩</div><h3>Motor y embrague</h3><p>Reparación de averías mecánicas, embragues e inyección.</p></article>
+          <article class="card-white" data-cat="aver" data-reveal><div class="ico-pill gold" aria-hidden="true">💨</div><h3>Filtro antipartículas (FAP)</h3><p>Revisión y solución ante avisos de saturación o gases.</p></article>
+          <article class="card-white" data-cat="aver" data-reveal><div class="ico-pill gold" aria-hidden="true">🖥️</div><h3>Centralitas</h3><p>Diagnóstico y programación con equipos específicos.</p></article>
 
-          <article class="card" data-cat="freno"><div class="ico-box" aria-hidden="true">🛑</div><h3>Frenos</h3><p>Pastillas, discos, pinzas y revisión del sistema de frenado.</p></article>
-          <article class="card" data-cat="freno"><div class="ico-box" aria-hidden="true">🛞</div><h3>Neumáticos</h3><p>Montaje, equilibrado y control de profundidad y desgaste.</p></article>
-          <article class="card" data-cat="freno"><div class="ico-box" aria-hidden="true">🚙</div><h3>Suspensión y escape</h3><p>Amortiguadores, rótulas, silentblocks y líneas de escape.</p></article>
-          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">❄️</div><h3>Aire acondicionado</h3><p>Revisión de fugas, carga y puesta a punto de climatización.</p></article>
+          <article class="card-white" data-cat="freno" data-reveal><div class="ico-pill" aria-hidden="true">🛑</div><h3>Frenos</h3><p>Pastillas, discos, pinzas y revisión del sistema de frenado.</p></article>
+          <article class="card-white" data-cat="freno" data-reveal><div class="ico-pill" aria-hidden="true">🛞</div><h3>Neumáticos</h3><p>Montaje, equilibrado y control de profundidad y desgaste.</p></article>
+          <article class="card-white" data-cat="freno" data-reveal><div class="ico-pill" aria-hidden="true">🚙</div><h3>Suspensión y escape</h3><p>Amortiguadores, rótulas, silentblocks y líneas de escape.</p></article>
+          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">❄️</div><h3>Aire acondicionado</h3><p>Revisión de fugas, carga y puesta a punto de climatización.</p></article>
 
-          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">🪟</div><h3>Elevalunas y cierres</h3><p>Reparación de motores, guías de ventanilla y cerraduras.</p></article>
-          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">🔊</div><h3>Sonido y manos libres</h3><p>Instalación y revisión de equipos multimedia y conectividad.</p></article>
-          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">💡</div><h3>Pulido de faros</h3><p>Recuperación de faros amarillentos para mejorar la visibilidad nocturna.</p></article>
-          <article class="card" data-cat="conf"><div class="ico-box" aria-hidden="true">🔗</div><h3>Enganches de remolque</h3><p>Montaje y revisión de enganches y conexión eléctrica.</p></article>
+          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">🪟</div><h3>Elevalunas y cierres</h3><p>Reparación de motores, guías de ventanilla y cerraduras.</p></article>
+          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">🔊</div><h3>Sonido y manos libres</h3><p>Instalación y revisión de equipos multimedia y conectividad.</p></article>
+          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">💡</div><h3>Pulido de faros</h3><p>Recuperación de faros amarillentos para mejorar la visibilidad nocturna.</p></article>
+          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">🔗</div><h3>Enganches de remolque</h3><p>Montaje y revisión de enganches y conexión eléctrica.</p></article>
         </div>
-        <p class="note" style="margin-top:14px">Textos orientativos de ejemplo basados en los servicios del taller.</p>
+        <p class="note-dark" style="margin-top:14px">Textos orientativos de ejemplo basados en los servicios del taller.</p>
       </div>
     </section>
   </main>
 
-  <footer class="site">
+  <footer class="site-footer">
     <div class="wrap">
       <div class="grid-3">
         <div>
@@ -197,26 +199,26 @@
           </p>
         </div>
         <div>
-          <h3>Enlaces</h3>
+          <h3>Enlaces útiles</h3>
           <p>
             <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br>
             <a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a>
           </p>
         </div>
       </div>
-      <div class="footer-sub">
+      <div class="footer-bar">
         <span>© Talleres Vizcaino · Mérida</span>
-        <span>Demo de propuesta comercial · Datos marcados como ejemplo pendientes de validar</span>
+        <span>Propuesta de rediseño · Datos marcados como ejemplo pendientes de validar</span>
       </div>
     </div>
   </footer>
 
-  <div class="fab-wrap">
-    <a class="wa-fab" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
+  <div class="fab-stack">
+    <a class="wa-btn-float" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
       <span aria-hidden="true">💬</span>
-      <span class="wa-text">WhatsApp</span>
+      <span class="wa-lbl">WhatsApp</span>
     </a>
-    <button type="button" id="top" aria-label="Volver arriba">↑</button>
+    <button type="button" id="scroll-top" aria-label="Volver arriba">↑</button>
   </div>
 
   <script src="js/main.js"></script>
