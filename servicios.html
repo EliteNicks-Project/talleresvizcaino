@@ -1,226 +1,332 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Servicios y Piezas IA | Talleres Vizcaino · Mérida</title>
-  <meta name="description" content="Buscador IA de piezas baratas y recambios para coche, más servicios de mecánica y mantenimiento en Mérida.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios de Taller Mecánico y Precios Orientativos | Talleres Vizcaíno Mérida</title>
+  <meta name="description" content="Servicios de mecánica en Talleres Vizcaíno (Mérida): motor, frenos, neumáticos, diagnosis, Pre-ITV y precios orientativos. Teléfono: 618 34 89 30.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
-  <a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="top-strip">
-    <div class="wrap top-strip-flex">
-      <div>
-        <span>Av. de Felipe VI, 70 · 06800 Mérida</span> ·
-        <a href="tel:+34618348930">618 34 89 30</a>
+  <div class="scroll-progress-bar" id="scrollProgress"></div>
+
+  <!-- Barra Superior -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-info">
+        <span><i class="fa-solid fa-location-dot"></i> Av. de Felipe VI, 70 · 06800 Mérida, Badajoz</span>
+        <a href="tel:+34618348930"><i class="fa-solid fa-phone"></i> 618 34 89 30</a>
       </div>
-      <div>
-        <span>Lun–Jue 9–14 y 16–19 · Vie 7–15</span>
-        <span class="demo-badge">DEMO</span>
+      <div class="top-bar-info">
+        <span><i class="fa-solid fa-clock"></i> L-J: 9:00-14:00 / 16:00-19:00 · V: 7:00-15:00</span>
+        <span><i class="fa-solid fa-star" style="color: #fbbf24;"></i> 4,9/5 (37 reseñas)</span>
       </div>
     </div>
   </div>
 
-  <header class="site-header">
-    <div class="wrap nav-bar">
-      <a class="brand" href="index.html">
-        <span class="brand-icon" aria-hidden="true">TV</span>
-        <span>
-          <span class="brand-name">Talleres Vizcaino</span>
-          <span class="brand-sub">Taller mecánico · Mérida</span>
-        </span>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="fa-solid fa-wrench"></i></div>
+        <div>
+          TALLERES VIZCAÍNO
+          <span class="brand-sub">Mecánica del Automóvil · Mérida</span>
+        </div>
       </a>
 
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
-
-      <nav class="nav" id="main-nav" aria-label="Menú principal">
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="servicios.html" aria-current="page">Servicios y Piezas IA</a></li>
-          <li><a href="nosotros.html">El Taller</a></li>
-          <li><a href="ubicacion.html">Horario y Mapa</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-        </ul>
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="servicios.html" class="nav-link active">Servicios</a>
+        <a href="nosotros.html" class="nav-link">El Taller</a>
+        <a href="contacto.html" class="nav-link">Contacto y Cita</a>
       </nav>
 
-      <div class="header-cta">
-        <button type="button" class="btn-font" id="btn-font" aria-pressed="false">Letra A</button>
-        <a class="btn sm primary-amber" href="contacto.html">Pedir Cita</a>
+      <div class="nav-actions">
+        <a href="tel:+34618348930" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-phone"></i> 618 34 89 30
+        </a>
+        <a href="contacto.html" class="btn btn-primary btn-sm">
+          Pedir Cita
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <div class="sub-hero">
-      <div class="wrap">
-        <div class="location-pill">⚡ Recambios y Mecánica</div>
-        <h1>Servicios y buscador IA de piezas baratas</h1>
-        <p>Busca opciones económicas de recambios para tu vehículo o filtra los servicios que realizamos en el taller.</p>
+  <!-- Cabecera de Página -->
+  <section class="page-header">
+    <div class="container reveal">
+      <div class="badge">Especialidades del Sector</div>
+      <h1>Servicios de Taller y Mantenimiento</h1>
+      <p>Reparación y mantenimiento integral para turismos en Mérida. Llámanos o escríbenos por WhatsApp al <strong>618 34 89 30</strong> para pedir tu presupuesto cerrado.</p>
+    </div>
+  </section>
+
+  <!-- Catálogo Completo de Servicios -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        <article class="card reveal delay-1" id="mecanica">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-gears"></i></div>
+            <h3>Mecánica General</h3>
+            <p>Reparación de motor, sustitución de kit de embrague, kits de distribución, correas de servicio y bomba de agua.</p>
+          </div>
+          <a href="contacto.html" class="card-link">Consultar presupuesto <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="card reveal delay-2" id="frenos">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-compact-disc"></i></div>
+            <h3>Frenos y Suspensión</h3>
+            <p>Cambio de pastillas y discos de freno, purgado y sustitución de líquido de frenos, amortiguadores, copelas y rótulas.</p>
+          </div>
+          <a href="contacto.html" class="card-link">Consultar presupuesto <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="card reveal delay-3" id="neumaticos">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-circle-dot"></i></div>
+            <h3>Neumáticos y Alineación</h3>
+            <p>Venta de neumáticos de primeras marcas y equivalentes, montaje, equilibrado de ruedas y alineación de dirección.</p>
+          </div>
+          <a href="contacto.html" class="card-link">Consultar presupuesto <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="card reveal delay-1" id="diagnosis">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-laptop-medical"></i></div>
+            <h3>Diagnosis Electrónica</h3>
+            <p>Lectura de fallos en centralita (ECU), diagnóstico de testigos encendidos en el cuadro y borrado de averías tras reparación.</p>
+          </div>
+          <a href="contacto.html" class="card-link">Consultar presupuesto <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="card reveal delay-2" id="climatizacion">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-snowflake"></i></div>
+            <h3>Aire Acondicionado</h3>
+            <p>Carga de gas refrigerante, detección de fugas en el circuito de climatización, filtros de habitáculo y cambio de compresor.</p>
+          </div>
+          <a href="contacto.html" class="card-link">Consultar presupuesto <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="card reveal delay-3" id="mantenimiento">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-oil-can"></i></div>
+            <h3>Cambio de Aceite y Filtros</h3>
+            <p>Mantenimiento periódico según libro del fabricante (kilometraje o año): aceite, filtro de aceite, aire, combustible y polen.</p>
+          </div>
+          <a href="contacto.html" class="card-link">Consultar presupuesto <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="card reveal delay-1" id="preitv">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h3>Revisión Pre-ITV</h3>
+            <p>Inspección preventiva de los puntos clave que revisa la ITV: gases, luces, neumáticos, frenos, limpiaparabrisas y niveles.</p>
+          </div>
+          <a href="contacto.html" class="card-link">Consultar presupuesto <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="card reveal delay-2" id="electricidad">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-car-battery"></i></div>
+            <h3>Electricidad del Automóvil</h3>
+            <p>Comprobación y sustitución de batería, alternador, motor de arranque, fusibles y saneamiento de cableado eléctrico.</p>
+          </div>
+          <a href="contacto.html" class="card-link">Consultar presupuesto <i class="fa-solid fa-arrow-right"></i></a>
+        </article>
+
+        <article class="card reveal delay-3" id="carroceria">
+          <div>
+            <div class="card-icon"><i class="fa-solid fa-car-burst"></i></div>
+            <h3>Chapa, Pintura y Lunas</h3>
+            <p>Consulta disponibilidad telefónica para reparación de golpes, óxido, pulido, parabrisas y lunas laterales.</p>
+          </div>
+          <a href="tel:+34618348930" class="card-link">Llamar: 618 34 89 30 <i class="fa-solid fa-phone"></i></a>
+        </article>
+      </div>
+
+      <div class="disclaimer-box reveal" style="margin-top: 2.25rem;">
+        <strong>¿Necesitas una operación concreta?</strong> Llámanos al <strong>618 34 89 30</strong> con los datos de tu vehículo para confirmarte disponibilidad y presupuesto cerrado.
       </div>
     </div>
+  </section>
 
-    <section class="band-dark" id="buscador-ia">
-      <div class="wrap">
-        <div class="ai-box" data-reveal>
-          <span class="ai-badge">✦ Asistente IA de piezas y ahorro</span>
-          <h2 style="color:#fff">Busca piezas económicas y orienta tu presupuesto</h2>
-          <p class="note-light">Escribe qué recambio necesitas o qué nota el coche y te mostramos rangos baratos/estándar/OEM, enlaces de comparación y envío directo por WhatsApp.</p>
+  <!-- Tabla de Precios Orientativos en España -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="badge">Referencia de Mercado 2026</div>
+        <h2>Precios orientativos de taller en España</h2>
+        <p>Horquillas habituales del mercado nacional para turismos (IVA incluido) para que tengas una referencia realista antes de pedir presupuesto.</p>
+      </div>
 
-          <form id="ai-parts-form">
-            <div class="form-2">
-              <div>
-                <label for="ai-veh">Vehículo (marca, modelo, año o motor)</label>
-                <input id="ai-veh" type="text" placeholder="Ej. Volkswagen Golf 2.0 TDI 2014">
-              </div>
-              <div>
-                <label for="ai-prio">¿Qué buscas?</label>
-                <select id="ai-prio">
-                  <option value="barato">Máximo ahorro (alternativa barata / desguace)</option>
-                  <option value="calidad-precio" selected>Equilibrio calidad-precio</option>
-                  <option value="oem">Primera marca / tipo original</option>
-                </select>
-              </div>
-            </div>
+      <div class="price-table-wrapper reveal">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>Servicio / Intervención</th>
+              <th>Desde (Orientativo)</th>
+              <th>Hasta (Orientativo)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Cambio de aceite y filtro</td>
+              <td class="price-tag">60 €</td>
+              <td class="price-tag">120 €</td>
+            </tr>
+            <tr>
+              <td>Pastillas de freno (un eje)</td>
+              <td class="price-tag">80 €</td>
+              <td class="price-tag">180 €</td>
+            </tr>
+            <tr>
+              <td>Discos y pastillas (un eje)</td>
+              <td class="price-tag">180 €</td>
+              <td class="price-tag">350 €</td>
+            </tr>
+            <tr>
+              <td>Batería (montaje incluido)</td>
+              <td class="price-tag">90 €</td>
+              <td class="price-tag">220 €</td>
+            </tr>
+            <tr>
+              <td>Neumático 205/55 R16 montado</td>
+              <td class="price-tag">70 €</td>
+              <td class="price-tag">140 €</td>
+            </tr>
+            <tr>
+              <td>Alineación de dirección</td>
+              <td class="price-tag">40 €</td>
+              <td class="price-tag">70 €</td>
+            </tr>
+            <tr>
+              <td>Recarga de aire acondicionado</td>
+              <td class="price-tag">60 €</td>
+              <td class="price-tag">130 €</td>
+            </tr>
+            <tr>
+              <td>Diagnosis electrónica</td>
+              <td class="price-tag">30 €</td>
+              <td class="price-tag">80 €</td>
+            </tr>
+            <tr>
+              <td>Kit de distribución</td>
+              <td class="price-tag">350 €</td>
+              <td class="price-tag">750 €</td>
+            </tr>
+            <tr>
+              <td>Chapa y pintura (por elemento)</td>
+              <td class="price-tag">150 €</td>
+              <td class="price-tag">400 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-            <label for="ai-q">Pieza, recambio o síntoma</label>
-            <input id="ai-q" type="text" placeholder="Ej. Pastillas de freno delanteras baratas, alternador, batería start stop, embrague...">
+      <div class="disclaimer-box reveal">
+        <i class="fa-solid fa-circle-info" style="color: var(--accent);"></i> <strong>Importante:</strong> Horquillas orientativas de mercado para turismos en España (2026), IVA incluido. Varían según ciudad, modelo de vehículo y calidad del recambio. Pide siempre tu presupuesto personalizado antes de dejar el coche llamando al <a href="tel:+34618348930" style="color: #fff; text-decoration: underline;">618 34 89 30</a>.
+      </div>
+    </div>
+  </section>
 
-            <div class="preset-bar">
-              <button type="button" class="preset-chip" data-q="pastillas y discos de freno baratos">Frenos baratos</button>
-              <button type="button" class="preset-chip" data-q="bateria start stop economica">Batería Start-Stop</button>
-              <button type="button" class="preset-chip" data-q="kit embrague economico">Kit embrague</button>
-              <button type="button" class="preset-chip" data-q="alternador reconstruido o barato">Alternador económico</button>
-              <button type="button" class="preset-chip" data-q="kit distribucion y bomba de agua">Kit distribución</button>
-            </div>
-
-            <div class="btn-row">
-              <button type="submit" class="btn primary-amber">Buscar opciones con IA</button>
-            </div>
-          </form>
-
-          <div id="ai-out" class="ai-result" hidden>
-            <h3 id="ai-title"></h3>
-            <p class="note-dark" id="ai-desc"></p>
-
-            <div class="tiers-grid">
-              <div class="tier-card best-save">
-                <span class="t-title">Opción económica / desguace</span>
-                <div class="t-price" id="p-cheap">—</div>
-                <div class="t-sub">Para ajustar el gasto al máximo</div>
-              </div>
-              <div class="tier-card">
-                <span class="t-title">Gama equilibrada</span>
-                <div class="t-price" id="p-mid">—</div>
-                <div class="t-sub">Marcas recambistas habituales</div>
-              </div>
-              <div class="tier-card">
-                <span class="t-title">Primera marca / OEM</span>
-                <div class="t-price" id="p-oem">—</div>
-                <div class="t-sub">Equivalente original</div>
-              </div>
-            </div>
-
-            <p style="font-weight:800;color:var(--ink-dark);margin-bottom:6px" id="p-labor"></p>
-            <p class="note-dark" style="margin-bottom:4px"><strong>Comparar precios y desguaces online:</strong></p>
-            <div id="ai-links" class="links-row"></div>
-
-            <ul id="ai-tips" class="tips-ul"></ul>
-
-            <div class="btn-row">
-              <a id="ai-wa-send" class="btn sm green-btn" href="#" target="_blank" rel="noopener">Consultar precio exacto por WhatsApp</a>
-              <a class="btn sm primary-blue" href="contacto.html">Ir a contacto y cita</a>
-            </div>
-          </div>
+  <!-- CTA Banner -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner reveal-zoom">
+        <div>
+          <h2 style="font-size: 1.9rem; margin-bottom: 0.5rem;">¿Necesitas presupuesto cerrado para tu coche?</h2>
+          <p style="color: var(--text-muted);">Indícanos tu matrícula o modelo y te informamos sin compromiso.</p>
+        </div>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="tel:+34618348930" class="btn btn-primary"><i class="fa-solid fa-phone"></i> 618 34 89 30</a>
+          <a href="contacto.html" class="btn btn-outline">Formulario de Presupuesto</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="band-white">
-      <div class="wrap">
-        <div class="band-head" data-reveal>
-          <div>
-            <h2>Servicios del taller</h2>
-            <p>Filtra por especialidad para ver qué trabajamos en Mérida.</p>
-          </div>
-        </div>
-
-        <div class="filter-pills" role="group" aria-label="Filtrar servicios">
-          <button type="button" data-filter="todos" aria-pressed="true" style="color:var(--ink-dark);background:#e8f1fd;border-color:#c2d2e8">Todos</button>
-          <button type="button" data-filter="mant" aria-pressed="false" style="color:var(--ink-dark);background:#f4f8fd;border-color:#c2d2e8">Mantenimiento e ITV</button>
-          <button type="button" data-filter="aver" aria-pressed="false" style="color:var(--ink-dark);background:#f4f8fd;border-color:#c2d2e8">Diagnosis y motor</button>
-          <button type="button" data-filter="freno" aria-pressed="false" style="color:var(--ink-dark);background:#f4f8fd;border-color:#c2d2e8">Frenos y suspensión</button>
-          <button type="button" data-filter="conf" aria-pressed="false" style="color:var(--ink-dark);background:#f4f8fd;border-color:#c2d2e8">Clima y electrónica</button>
-        </div>
-        <p id="filter-count" class="note-dark" role="status">Mostrando 16 servicios.</p>
-
-        <div class="grid-4">
-          <article class="card-white" data-cat="mant" data-reveal><div class="ico-pill" aria-hidden="true">🛢️</div><h3>Aceite y filtros</h3><p>Cambio de aceite y filtros de aceite, aire, habitáculo o combustible.</p></article>
-          <article class="card-white" data-cat="mant" data-reveal><div class="ico-pill" aria-hidden="true">🔋</div><h3>Baterías</h3><p>Comprobación de carga y sustitución de batería estándar, EFB o AGM.</p></article>
-          <article class="card-white" data-cat="mant" data-reveal><div class="ico-pill" aria-hidden="true">✅</div><h3>Revisión pre-ITV</h3><p>Revisión de puntos clave antes de pasar la inspección técnica.</p></article>
-          <article class="card-white" data-cat="mant" data-reveal><div class="ico-pill" aria-hidden="true">⚙️</div><h3>Kit de distribución</h3><p>Sustitución programada según kilometraje o antigüedad del motor.</p></article>
-
-          <article class="card-white" data-cat="aver" data-reveal><div class="ico-pill gold" aria-hidden="true">🩺</div><h3>Diagnosis electrónica</h3><p>Lectura de fallos y comprobación de sensores y averías.</p></article>
-          <article class="card-white" data-cat="aver" data-reveal><div class="ico-pill gold" aria-hidden="true">🔩</div><h3>Motor y embrague</h3><p>Reparación de averías mecánicas, embragues e inyección.</p></article>
-          <article class="card-white" data-cat="aver" data-reveal><div class="ico-pill gold" aria-hidden="true">💨</div><h3>Filtro antipartículas (FAP)</h3><p>Revisión y solución ante avisos de saturación o gases.</p></article>
-          <article class="card-white" data-cat="aver" data-reveal><div class="ico-pill gold" aria-hidden="true">🖥️</div><h3>Centralitas</h3><p>Diagnóstico y programación con equipos específicos.</p></article>
-
-          <article class="card-white" data-cat="freno" data-reveal><div class="ico-pill" aria-hidden="true">🛑</div><h3>Frenos</h3><p>Pastillas, discos, pinzas y revisión del sistema de frenado.</p></article>
-          <article class="card-white" data-cat="freno" data-reveal><div class="ico-pill" aria-hidden="true">🛞</div><h3>Neumáticos</h3><p>Montaje, equilibrado y control de profundidad y desgaste.</p></article>
-          <article class="card-white" data-cat="freno" data-reveal><div class="ico-pill" aria-hidden="true">🚙</div><h3>Suspensión y escape</h3><p>Amortiguadores, rótulas, silentblocks y líneas de escape.</p></article>
-          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">❄️</div><h3>Aire acondicionado</h3><p>Revisión de fugas, carga y puesta a punto de climatización.</p></article>
-
-          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">🪟</div><h3>Elevalunas y cierres</h3><p>Reparación de motores, guías de ventanilla y cerraduras.</p></article>
-          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">🔊</div><h3>Sonido y manos libres</h3><p>Instalación y revisión de equipos multimedia y conectividad.</p></article>
-          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">💡</div><h3>Pulido de faros</h3><p>Recuperación de faros amarillentos para mejorar la visibilidad nocturna.</p></article>
-          <article class="card-white" data-cat="conf" data-reveal><div class="ico-pill gold" aria-hidden="true">🔗</div><h3>Enganches de remolque</h3><p>Montaje y revisión de enganches y conexión eléctrica.</p></article>
-        </div>
-        <p class="note-dark" style="margin-top:14px">Textos orientativos de ejemplo basados en los servicios del taller.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="grid-3">
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
         <div>
-          <h3>Talleres Vizcaino</h3>
-          <p>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</p>
-        </div>
-        <div>
-          <h3>Contacto directo</h3>
-          <p>
-            Tel: <a href="tel:+34618348930">618 34 89 30</a><br>
-            Lun–Jue 9–14 y 16–19 · Vie 7–15
+          <a href="index.html" class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="brand-icon"><i class="fa-solid fa-wrench"></i></div>
+            <div>
+              TALLERES VIZCAÍNO
+              <span class="brand-sub">Mecánica del Automóvil · Mérida</span>
+            </div>
+          </a>
+          <p style="font-size: 0.92rem; margin-bottom: 1rem;">
+            Taller mecánico en Mérida (Badajoz). Atención directa en Av. de Felipe VI, 70. Valoración 4,9★ en Google.
           </p>
         </div>
+
         <div>
-          <h3>Enlaces útiles</h3>
-          <p>
-            <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br>
-            <a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a>
-          </p>
+          <h4>Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios y Precios Orientativos</a></li>
+            <li><a href="nosotros.html">El Taller y Garantías</a></li>
+            <li><a href="contacto.html">Contacto y Cita Previa</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Horario de Taller</h4>
+          <ul class="footer-links">
+            <li><strong style="color: #fff;">Lunes a Jueves:</strong><br>9:00–14:00 y 16:00–19:00</li>
+            <li><strong style="color: #fff;">Viernes:</strong> 7:00–15:00</li>
+            <li><strong style="color: #fff;">Sáb. y Dom.:</strong> Cerrado</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contacto Directo</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+34618348930">618 34 89 30</a>
+            </li>
+            <li>
+              <i class="fa-solid fa-star"></i>
+              <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ficha Google Maps (4,9 ★)</a>
+            </li>
+          </ul>
         </div>
       </div>
-      <div class="footer-bar">
-        <span>© Talleres Vizcaino · Mérida</span>
-        <span>Propuesta de rediseño · Datos marcados como ejemplo pendientes de validar</span>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Talleres Vizcaíno · Av. de Felipe VI, 70, 06800 Mérida, Badajoz. Todos los derechos reservados.</p>
+        <p>Taller Mecánico en Mérida · 618 34 89 30</p>
       </div>
     </div>
   </footer>
 
-  <div class="fab-stack">
-    <a class="wa-btn-float" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-      <span aria-hidden="true">💬</span>
-      <span class="wa-lbl">WhatsApp</span>
+  <!-- Botón Flotante WhatsApp -->
+  <div class="vizcaino-floating-bar">
+    <a href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizca%C3%ADno,%20quisiera%20pedir%20presupuesto%20para%20un%20servicio%20de%20taller." target="_blank" rel="noopener" class="vizcaino-pill vizcaino-pill-wa" aria-label="WhatsApp 618 34 89 30">
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>WhatsApp: 618 34 89 30</span>
     </a>
-    <button type="button" id="scroll-top" aria-label="Volver arriba">↑</button>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
