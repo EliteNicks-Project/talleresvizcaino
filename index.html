@@ -4,35 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Talleres Vizcaino · Mecánica y recambios en Mérida</title>
-  <meta name="description" content="Taller mecánico en Mérida (Av. de Felipe VI, 70). Mantenimiento, diagnosis, frenos, embrague, buscador de piezas baratas y cita rápida. 4,9 ★ en Google.">
+  <meta name="description" content="Taller mecánico en Mérida (Av. de Felipe VI, 70). Diagnóstico, mantenimiento, frenos, buscador IA de piezas baratas y cita rápida. 4,9 ★ en Google.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
 
-  <div class="topbar">
-    <div class="wrap topbar-inner">
+  <div class="top-strip">
+    <div class="wrap top-strip-flex">
       <div>
-        <span>Av. de Felipe VI, 70 · Mérida</span> ·
+        <span>Av. de Felipe VI, 70 · 06800 Mérida</span> ·
         <a href="tel:+34618348930">618 34 89 30</a>
       </div>
       <div>
         <span>Lun–Jue 9–14 y 16–19 · Vie 7–15</span>
-        <span class="demo-pill">DEMO · Revisión de datos</span>
+        <span class="demo-badge">DEMO</span>
       </div>
     </div>
   </div>
 
-  <header class="site">
-    <div class="wrap header-row">
+  <header class="site-header">
+    <div class="wrap nav-bar">
       <a class="brand" href="index.html">
-        <span class="brand-badge" aria-hidden="true">TV</span>
-        <span>Talleres Vizcaino<small>Mecánica y mantenimiento · Mérida</small></span>
+        <span class="brand-icon" aria-hidden="true">TV</span>
+        <span>
+          <span class="brand-name">Talleres Vizcaino</span>
+          <span class="brand-sub">Taller mecánico · Mérida</span>
+        </span>
       </a>
 
-      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
 
-      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+      <nav class="nav" id="main-nav" aria-label="Menú principal">
         <ul>
           <li><a href="index.html" aria-current="page">Inicio</a></li>
           <li><a href="servicios.html">Servicios y Piezas IA</a></li>
@@ -42,9 +48,9 @@
         </ul>
       </nav>
 
-      <div class="header-right">
-        <button type="button" class="font-toggle" id="btn-font" aria-pressed="false" title="Cambiar tamaño de texto">Letra A</button>
-        <a class="btn sm navy" href="contacto.html">Pedir cita</a>
+      <div class="header-cta">
+        <button type="button" class="btn-font" id="btn-font" aria-pressed="false" title="Aumentar texto">Letra A</button>
+        <a class="btn sm primary-amber" href="contacto.html">Pedir Cita</a>
       </div>
     </div>
   </header>
@@ -52,85 +58,152 @@
   <main id="main">
     <section class="hero">
       <div class="wrap hero-grid">
-        <div>
-          <div class="rating-pill">
-            <span class="stars" aria-hidden="true">★★★★★</span>
-            <span>4,9 en Google · 37 reseñas reales</span>
-          </div>
-          <h1>Mecánica seria, trato directo y piezas al mejor precio</h1>
-          <p class="lead">
-            Reparación y mantenimiento de turismos, furgonetas y vehículo industrial en Mérida. Te explicamos cada avería con claridad, te orientamos en recambios económicos y te damos presupuesto antes de empezar.
+        <div data-reveal="left" class="is-visible">
+          <div class="location-pill">📍 Av. de Felipe VI, 70 · Mérida</div>
+          <h1>Tu taller mecánico de confianza en Mérida, sin rodeos.</h1>
+          <p class="hero-sub">
+            Mantenimiento, diagnosis, frenos, embrague y revisiones pre-ITV para turismos, furgonetas y vehículo industrial. Te explicamos cada avería con claridad, te ayudamos a buscar piezas económicas y te damos presupuesto antes de empezar.
           </p>
-          <div class="btns">
-            <a class="btn call" href="tel:+34618348930">Llamar al 618 34 89 30</a>
-            <a class="btn wa" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20pedir%20cita%20o%20presupuesto." target="_blank" rel="noopener">WhatsApp directo</a>
-            <a class="btn amber" href="servicios.html#buscador-ia">Buscar piezas baratas con IA</a>
+
+          <div class="btn-row">
+            <a class="btn primary-amber" href="tel:+34618348930">Llamar: 618 34 89 30</a>
+            <a class="btn green-btn" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20pedir%20cita%20o%20presupuesto." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn ghost-dark" href="servicios.html#buscador-ia">Buscar piezas IA</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>4,9 ★ en Google</strong>
+              <span>37 reseñas de clientes</span>
+            </div>
+            <div class="metric-item">
+              <strong>9–14 · 16–19 / V 7–15</strong>
+              <span>Horario de taller</span>
+            </div>
+            <div class="metric-item">
+              <strong>Presupuesto previo</strong>
+              <span>Trato directo y claro</span>
+            </div>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Datos rápidos de atención">
-          <h2>Atención en Mérida</h2>
-          <p class="sub">Av. de Felipe VI, 70 · 06800 Mérida</p>
-          <ul class="hero-rows">
-            <li><span>Lunes a jueves</span><strong>09:00–14:00 · 16:00–19:00</strong></li>
-            <li><span>Viernes</span><strong>07:00–15:00</strong></li>
-            <li><span>Sábados y domingos</span><strong>Cerrado</strong></li>
-            <li><span>Valoración Google</span><strong>4,9 ★ (37 reseñas)</strong></li>
-          </ul>
-          <a class="btn white-btn" style="width:100%" href="contacto.html">Resolver una duda o pedir cita</a>
+        <aside class="hero-form-card" aria-label="Consulta rápida o cita" data-reveal="right" class="is-visible">
+          <h2>Pide cita o resuelve tu duda</h2>
+          <p class="hint">Déjanos tus datos o escríbenos directo al <a href="tel:+34618348930">618 34 89 30</a>.</p>
+
+          <form class="js-lead-form" novalidate>
+            <div class="form-2">
+              <div>
+                <label for="h-nombre">Nombre *</label>
+                <input id="h-nombre" name="nombre" type="text" placeholder="Tu nombre">
+                <p class="err-msg" data-err-for="nombre"></p>
+              </div>
+              <div>
+                <label for="h-tel">Teléfono *</label>
+                <input id="h-tel" name="telefono" type="tel" placeholder="Ej. 618 34 89 30">
+                <p class="err-msg" data-err-for="telefono"></p>
+              </div>
+            </div>
+
+            <div class="form-2">
+              <div>
+                <label for="h-coche">Marca / Modelo</label>
+                <input id="h-coche" name="coche" type="text" placeholder="Ej. Seat León / 2015">
+              </div>
+              <div>
+                <label for="h-tipo">¿Qué necesitas? *</label>
+                <select id="h-tipo" name="tipo">
+                  <option value="">Elige una opción</option>
+                  <option value="Pedir cita">Pedir cita</option>
+                  <option value="Presupuesto o pieza">Presupuesto o pieza</option>
+                  <option value="Duda / Avería">Resolver duda o avería</option>
+                  <option value="Revisión / ITV">Revisión o pre-ITV</option>
+                </select>
+                <p class="err-msg" data-err-for="tipo"></p>
+              </div>
+            </div>
+
+            <label for="h-msg">Cuéntanos qué le pasa al coche *</label>
+            <textarea id="h-msg" name="mensaje" rows="3" placeholder="Ruido, testigo encendido, cambio de aceite, pieza..."></textarea>
+            <p class="err-msg" data-err-for="mensaje"></p>
+
+            <div class="agree-row">
+              <input id="h-aviso" name="aviso" type="checkbox">
+              <label for="h-aviso">Acepto el uso de estos datos para responder a mi consulta.</label>
+            </div>
+            <p class="err-msg" data-err-for="aviso"></p>
+
+            <div class="btn-row" style="margin-top:16px">
+              <button type="submit" class="btn primary-amber" style="width:100%">Solicitar Cita / Consulta</button>
+            </div>
+
+            <div class="ok-box js-confirm" tabindex="-1" role="status" hidden>
+              <strong>✓ Consulta lista, <span class="js-c-name"></span>.</strong>
+              <p style="margin:8px 0 12px;font-size:0.9rem">Envíala ahora mismo por WhatsApp con un clic:</p>
+              <a class="btn sm green-btn js-c-wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            </div>
+          </form>
         </aside>
       </div>
     </section>
 
-    <section class="sec">
+    <section class="band-white">
       <div class="wrap">
-        <div class="sec-top">
+        <div class="band-head" data-reveal>
           <div>
-            <h2>Por qué confían en el taller</h2>
-            <p>Soluciones prácticas, sin rodeos ni sorpresas en la factura.</p>
+            <h2>Por qué elegir Talleres Vizcaino</h2>
+            <p>Soluciones prácticas, presupuesto claro y recambios adaptados a lo que necesitas.</p>
           </div>
-          <a class="btn sm white-btn" href="servicios.html">Ver todos los servicios →</a>
+          <a class="btn sm primary-blue" href="servicios.html">Ver Servicios y Piezas IA →</a>
         </div>
 
         <div class="grid-3">
-          <article class="card">
-            <div class="ico-box" aria-hidden="true">🔧</div>
-            <h3>Presupuesto claro antes de actuar</h3>
-            <p>Diagnóstico honesto: te decimos qué hay que cambiar, qué puede esperar y cuánto cuesta antes de meter mano.</p>
+          <article class="card-white" data-reveal>
+            <div class="ico-pill" aria-hidden="true">🔧</div>
+            <h3>Presupuesto antes de tocar nada</h3>
+            <p>Te explicamos la avería en palabras claras y te damos precio antes de realizar cualquier reparación.</p>
           </article>
 
-          <article class="card">
-            <div class="ico-box amber" aria-hidden="true">⚡</div>
-            <h3>Buscador IA de recambios baratos</h3>
-            <p>Compara rangos de precio de piezas económicas, alternativas de marca u OEM y pasa la consulta directa por WhatsApp.</p>
+          <article class="card-white" data-reveal>
+            <div class="ico-pill gold" aria-hidden="true">⚡</div>
+            <h3>Buscador IA de piezas baratas</h3>
+            <p>Compara opciones económicas, recambios de marca o tipo original y manda tu consulta al taller al instante.</p>
           </article>
 
-          <article class="card">
-            <div class="ico-box" aria-hidden="true">★</div>
-            <h3>Trato cercano y formalidad</h3>
-            <p>Clientes de Mérida y comarca valoran la cercanía, la rapidez y la claridad al explicar cada reparación.</p>
+          <article class="card-white" data-reveal>
+            <div class="ico-pill" aria-hidden="true">★</div>
+            <h3>4,9/5 en opiniones de clientes</h3>
+            <p>Trato cercano y formalidad avalados por 37 reseñas reales en Google en Mérida.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="sec compact-top">
+    <section class="band-navy">
       <div class="wrap">
+        <div class="band-head" data-reveal>
+          <div>
+            <h2>El taller en imágenes</h2>
+            <p>Espacios de ejemplo listos para sustituir por fotografías reales de las instalaciones.</p>
+          </div>
+          <a class="btn sm ghost-dark" href="ubicacion.html">Ver ubicación y horario</a>
+        </div>
+
         <div class="grid-2">
-          <div class="visual-frame">
-            <strong>FOTO DE EJEMPLO · Fachada del taller y acceso</strong>
+          <div class="photo-box" data-reveal="left">
+            <strong>FOTO DE EJEMPLO · Fachada y acceso en Mérida</strong>
             <span>Sustituir por fotografía real en Av. de Felipe VI, 70.</span>
           </div>
-          <div class="visual-frame">
-            <strong>FOTO DE EJEMPLO · Zona de mecánica y diagnosis</strong>
-            <span>Sustituir por fotografía real del taller o equipo de trabajo.</span>
+          <div class="photo-box" data-reveal="right">
+            <strong>FOTO DE EJEMPLO · Zona de mecánica y diagnóstico</strong>
+            <span>Sustituir por fotografía real del taller y equipo.</span>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site">
+  <footer class="site-footer">
     <div class="wrap">
       <div class="grid-3">
         <div>
@@ -145,26 +218,26 @@
           </p>
         </div>
         <div>
-          <h3>Enlaces</h3>
+          <h3>Enlaces útiles</h3>
           <p>
             <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br>
             <a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a>
           </p>
         </div>
       </div>
-      <div class="footer-sub">
+      <div class="footer-bar">
         <span>© Talleres Vizcaino · Mérida</span>
-        <span>Demo de propuesta comercial · Datos marcados como ejemplo pendientes de validar</span>
+        <span>Propuesta de rediseño · Datos marcados como ejemplo pendientes de validar</span>
       </div>
     </div>
   </footer>
 
-  <div class="fab-wrap">
-    <a class="wa-fab" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
+  <div class="fab-stack">
+    <a class="wa-btn-float" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
       <span aria-hidden="true">💬</span>
-      <span class="wa-text">WhatsApp</span>
+      <span class="wa-lbl">WhatsApp</span>
     </a>
-    <button type="button" id="top" aria-label="Volver arriba">↑</button>
+    <button type="button" id="scroll-top" aria-label="Volver arriba">↑</button>
   </div>
 
   <script src="js/main.js"></script>
