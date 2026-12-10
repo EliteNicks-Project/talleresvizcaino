@@ -1,51 +1,177 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inicio | Talleres Vizcaino · Mérida</title>
-<meta name="description" content="Taller mecánico en Mérida. 4,9 estrellas en Google. Pida cita o presupuesto.">
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talleres Vizcaino · Taller mecánico en Mérida</title>
+  <meta name="description" content="Taller mecánico en Mérida (Av. de Felipe VI, 70). Mantenimiento, diagnosis, frenos, neumáticos y presupuesto claro. 4,9 ★ en Google.">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<a class="skip" href="#main">Saltar al contenido</a>
-<div class="demo-bar">Página DEMO de ejemplo. Los textos y fotos marcados como «ejemplo» se editarán con los datos reales.</div>
-<header class="site"><div class="wrap">
-<div class="top">
-<a class="logo" href="index.html">Talleres Vizcaino<span>Taller mecánico en Mérida</span></a>
-<div class="a11y" role="group" aria-label="Ayudas de lectura">
-<button type="button" id="btn-font" aria-pressed="false">Letra: Normal</button>
-<button type="button" id="btn-contrast" aria-pressed="false">Contraste: Normal</button>
-</div>
-<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu-list">Menú</button>
-</div>
-<nav aria-label="Menú principal"><ul id="menu-list"><li><a href="index.html" aria-current="page">Inicio</a></li><li><a href="servicios.html">Servicios</a></li><li><a href="nosotros.html">El Taller</a></li><li><a href="ubicacion.html">Horario y Ubicación</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
-</div></header>
-<main id="main">
-<section class="hero"><div class="wrap">
-<span class="badge"><b>4,9 ★</b> en Google · 37 reseñas</span>
-<h1>Su taller de confianza en Mérida</h1>
-<p>Reparamos y mantenemos su coche, sea cual sea la marca. Le explicamos todo con claridad y sin sorpresas.</p>
-<div class="btns"><a class="btn call" href="tel:+34618348930">📞 Llamar al 618 34 89 30</a><a class="btn alt" href="contacto.html">Pedir cita o presupuesto</a><a class="btn alt" href="servicios.html">Ver servicios</a><a class="btn alt" href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Cómo llegar</a></div>
-</div></section>
-<section class="block"><div class="wrap">
-<h2>¿Por qué elegirnos?</h2>
-<div class="grid">
-<div class="card"><div class="ico" aria-hidden="true">🚗</div><h3>Todas las marcas</h3><p>Trabajamos con cualquier coche, también furgonetas y vehículo industrial.</p></div>
-<div class="card"><div class="ico" aria-hidden="true">💬</div><h3>Trato cercano</h3><p>Le explicamos la avería en palabras sencillas y le damos el precio antes de empezar.</p></div>
-<div class="card"><div class="ico" aria-hidden="true">⭐</div><h3>Clientes contentos</h3><p>Una valoración de 4,9 sobre 5 en Google con 37 opiniones.</p></div>
-</div></div></section>
-<section class="block" style="padding-top:0"><div class="wrap">
-<div class="grid"><div class="photo">FOTO DE EJEMPLO<br>Fachada del taller</div><div class="photo">FOTO DE EJEMPLO<br>Equipo de trabajo</div></div>
-<p class="note" style="margin-top:12px">Las fotos son marcadores de ejemplo para sustituir por las reales.</p>
-</div></section>
-</main>
-<footer class="site"><div class="wrap grid">
-<div><h3>Talleres Vizcaino</h3><p>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</p></div>
-<div><h3>Llámenos</h3><p><a href="tel:+34618348930">618 34 89 30</a><br>Lun-Jue 9-14 y 16-19 · Vie 7-15</p></div>
-<div><h3>Enlaces</h3><p><a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Ver en Google Maps</a><br><a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a></p></div>
-</div></footer>
-<button type="button" id="top" aria-label="Volver arriba">↑</button>
-<script src="js/main.js"></script>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <div class="topbar-info">
+    <div class="wrap topbar-flex">
+      <div>
+        <span>Av. de Felipe VI, 70 · Mérida</span> ·
+        <a href="tel:+34618348930">618 34 89 30</a>
+      </div>
+      <div>
+        <span>Lun–Jue 9–14 y 16–19 · Vie 7–15</span>
+        <span class="pill-demo">DEMO · Revisión de datos</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site">
+    <div class="wrap header-row">
+      <a class="logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">TV</span>
+        <span>Talleres Vizcaino<small>Mecánica y mantenimiento · Mérida</small></span>
+      </a>
+
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">☰ Menú</button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="servicios.html">Servicios y Piezas</a></li>
+          <li><a href="nosotros.html">El Taller</a></li>
+          <li><a href="ubicacion.html">Horario y Mapa</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="a11y-tools" role="group" aria-label="Ajustes de lectura">
+          <button type="button" id="btn-font" aria-pressed="false" title="Aumentar tamaño de letra">Letra A</button>
+          <button type="button" id="btn-contrast" aria-pressed="false" title="Alto contraste">Contraste</button>
+        </div>
+        <a class="btn sm navy" href="contacto.html">Pedir cita</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="rating-chip">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>4,9 en Google · 37 reseñas de clientes</span>
+          </div>
+          <h1>Mecánica clara y sin rodeos en Mérida</h1>
+          <p class="lead">
+            Mantenimiento, diagnosis, frenos, embrague y revisiones pre-ITV para turismos, furgonetas y vehículo industrial. Te explicamos qué necesita tu coche antes de tocar nada.
+          </p>
+          <div class="btns">
+            <a class="btn call" href="tel:+34618348930">Llamar al 618 34 89 30</a>
+            <a class="btn wa" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20quer%C3%ADa%20pedir%20cita%20o%20presupuesto." target="_blank" rel="noopener">WhatsApp directo</a>
+            <a class="btn ghost-white" href="servicios.html#buscador-piezas">Buscar pieza / orientar precio</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Resumen rápido del taller">
+          <h2>¿Pasas por el taller hoy?</h2>
+          <p class="sub">Respuesta directa por teléfono o WhatsApp.</p>
+          <ul class="quick-list">
+            <li><span>Dirección</span><strong>Av. Felipe VI, 70 (Mérida)</strong></li>
+            <li><span>Lunes a jueves</span><strong>09:00–14:00 · 16:00–19:00</strong></li>
+            <li><span>Viernes</span><strong>07:00–15:00</strong></li>
+            <li><span>Sábados y domingos</span><strong>Cerrado</strong></li>
+          </ul>
+          <div class="btns" style="margin-top:0">
+            <a class="btn navy" style="width:100%" href="contacto.html">Enviar consulta o duda</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>Lo que nos diferencia en el día a día</h2>
+            <p>Sin tecnicismos innecesarios ni presupuestos inflados a última hora.</p>
+          </div>
+          <a class="btn light sm" href="servicios.html">Ver los 16 servicios →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">🔧</div>
+            <h3>Presupuesto antes de actuar</h3>
+            <p>Revisamos el fallo, te contamos qué pieza o ajuste toca y te damos precio claro para que decidas con tranquilidad.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge amber" aria-hidden="true">⚡</div>
+            <h3>Diagnosis y mantenimiento</h3>
+            <p>Desde cambios de aceite, filtros y pre-ITV hasta diagnosis electrónica, frenos, distribución o embrague.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-badge" aria-hidden="true">★</div>
+            <h3>4,9/5 en opiniones reales</h3>
+            <p>Clientes de Mérida y alrededores destacan la cercanía, la formalidad y el trato directo con quien repara el coche.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tight-top">
+      <div class="wrap">
+        <div class="grid-2">
+          <div class="photo-slot">
+            <strong>FOTO DE EJEMPLO · Fachada y acceso en Av. Felipe VI, 70</strong>
+            <span>Sustituir por fotografía real del taller y zona de aparcamiento.</span>
+          </div>
+          <div class="photo-slot">
+            <strong>FOTO DE EJEMPLO · Zona de trabajo y diagnosis</strong>
+            <span>Sustituir por fotografía real del taller o equipo.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="grid-3">
+        <div>
+          <h3>Talleres Vizcaino</h3>
+          <p>Av. de Felipe VI, 70<br>06800 Mérida, Badajoz</p>
+        </div>
+        <div>
+          <h3>Atención directa</h3>
+          <p>
+            Tel: <a href="tel:+34618348930">618 34 89 30</a><br>
+            Lun–Jue 9–14 y 16–19 · Vie 7–15
+          </p>
+        </div>
+        <div>
+          <h3>Enlaces útiles</h3>
+          <p>
+            <a href="https://maps.app.goo.gl/DiA9N93Ux1HWa6fZA" target="_blank" rel="noopener">Cómo llegar en Google Maps</a><br>
+            <a href="http://talleresvizcaino.es/" target="_blank" rel="noopener">Web actual del taller</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Talleres Vizcaino · Mérida</span>
+        <span>Propuesta de rediseño · Textos marcados como ejemplo pendientes de validar</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fab-group">
+    <a class="wa-float" href="https://wa.me/34618348930?text=Hola%20Talleres%20Vizcaino%2C%20tengo%20una%20consulta%20sobre%20mi%20coche." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Talleres Vizcaino">
+      <span aria-hidden="true">💬</span>
+      <span class="wa-label">WhatsApp</span>
+    </a>
+    <button type="button" id="top" aria-label="Volver arriba">↑</button>
+  </div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
